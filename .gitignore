@@ -4,3 +4,5 @@ build_*.log
 results/_run_bz_iso.sh
 results/rk4_bz_baseline_repro.json
 _backups/
+
+*.bak
