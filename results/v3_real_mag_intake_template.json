@@ -1,0 +1,46 @@
+{
+  "schema": "v3_real_magnetic_field_intake_v1",
+  "source_type": "femm | elmer | measured_hall_probe",
+  "source_files": [],
+  "units": {
+    "z": "mm",
+    "Bz": "T"
+  },
+  "interpolation": "linear_or_cubic_onto_target_z_mm",
+  "target_grid": {
+    "target_grid_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "rows": 296,
+    "z_mm_min": -5.0,
+    "z_mm_max": 290.0,
+    "z_mm_head": [
+      -5.0,
+      -4.0,
+      -3.0,
+      -2.0,
+      -1.0
+    ],
+    "z_mm_tail": [
+      286.0,
+      287.0,
+      288.0,
+      289.0,
+      290.0
+    ]
+  },
+  "expected_outputs": {
+    "aligned_grid_csv": "results/v3_ibsimu_axis_grid_mag_real.csv",
+    "summary_json": "results/v3_mag_optics_summary_real.json",
+    "set_manifest_is_placeholder": false
+  },
+  "detected_local_candidates": [
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_elmer_split\\results\\column_r30_split_fields.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_elmer_split\\results\\column_r30_split_fields_multi.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_elmer_split\\results\\column_r30_split_fields_multi_fixed.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\archive\\compare_elmer3797_vs_baseline74_misnamed.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\column_r30_refined_fields.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\column_r30_refined_v2_fields.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\column_r30_refined_v3_fields.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\compare_elmer3797_vs_split74_axis.csv",
+    "C:\\Users\\User\\E04 spot check\\docs\\column_r30_refined\\results\\v3_ibsimu_axis_grid_mag.csv"
+  ]
+}

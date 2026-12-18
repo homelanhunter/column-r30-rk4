@@ -1,0 +1,30 @@
+name: RK4 Bz Baseline Regression
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "results/v3_ibsimu_axis_grid_mag_cal.csv"
+      - "results/ibsimu_v3_validation_plan.json"
+      - ".github/workflows/rk4-bz-baseline.yml"
+  workflow_dispatch: {}
+jobs:
+  verify-rk4-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify locked baseline flags and RK4 residuals
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          plan = json.loads(pathlib.Path("results/ibsimu_v3_validation_plan.json").read_text(encoding="utf-8"))
+          assert plan["status"] == "rk4_csv_bz_baseline_locked_ibsimu_cyl_bz_blocked_by_dt_stiffness"
+          assert plan["is_placeholder_bz"] is False
+          assert plan["needs_field_sign_check"] is False
+          assert plan["active_rk4_baseline"]["use_ez"] is False
+          print("GATE_OK")
+          PY
+          python scripts/reproduce_rk4_bz_baseline.py --check-only

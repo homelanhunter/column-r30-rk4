@@ -1,0 +1,34 @@
+{
+  "model": "column_r30_refined",
+  "version": "v3",
+  "nodes": 3797,
+  "bc_offset_applied": "+8 (9..17)",
+  "result_norm": 674.2831359870816,
+  "V_min": -1000.0,
+  "V_max": 0.0,
+  "end_caps": {
+    "bot_-5mm": {
+      "count": 8,
+      "V_min": 0.0,
+      "V_max": 0.0
+    },
+    "top_290mm": {
+      "count": 8,
+      "V_min": 0.0,
+      "V_max": 0.0
+    }
+  },
+  "fields_csv": "results/column_r30_refined_v3_fields.csv",
+  "axis_v3_csv": "results/refined_3797nodes_v3_axis_Vz_Ez.csv",
+  "v3_vs_v2_axis": {
+    "matched": 91,
+    "rms_dV": 120.05436910843483,
+    "max_abs_dV": 999.921516
+  },
+  "split_axis_ref": {
+    "compare_elmer3797_vs_split74_axis.csv": {
+      "n": 11,
+      "rms_nearest_z": 33.275365336422
+    }
+  }
+}

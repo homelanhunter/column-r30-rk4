@@ -1,0 +1,676 @@
+{
+  "status": "rk4_csv_bz_baseline_locked_ibsimu_cyl_bz_blocked_by_dt_stiffness",
+  "is_placeholder_magnetic": true,
+  "sign_off_blocked_by": [
+    "placeholder_Bz_T_still_active",
+    "nonparaxial_rk4_needs_field_sign_check"
+  ],
+  "grid_audit": {
+    "file": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "rows": 296,
+    "z_mm_min": -5.0,
+    "z_mm_max": 290.0,
+    "dz_mm_min": 1.0,
+    "dz_mm_max": 1.0,
+    "is_uniform_dz": true
+  },
+  "toolchain_probe": {
+    "commands_found": {
+      "g++": "C:\\msys64\\ucrt64\\bin\\g++.EXE",
+      "pkg-config": "C:\\msys64\\ucrt64\\bin\\pkg-config.EXE"
+    },
+    "ibsimu_headers_found": [
+      "C:/msys64/ucrt64/include/ibsimu-1.0.6dev/ibsimu.hpp",
+      "C:/msys64/home/User/src/ibsimu-code-09beedb81f94a9505a523b3dd6b871347258c460/src/ibsimu.hpp",
+      "C:/msys64/home/User/src/ibsimu-code-09beedb81f94a9505a523b3dd6b871347258c460/tests/ibsimutest.hpp",
+      "C:/msys64/home/User/simulations/test1/ibsimutest.hpp"
+    ],
+    "ibsimu_pkg": "ibsimu-1.0.6dev",
+    "ucrt64_bash_link_probe": "passed_exit_0_after_stripping_usr_flags",
+    "bare_reader_compile_status": "superseded_by_ucrt64_bash_ibsimu_build",
+    "ucrt64_ibsimu_exe": "results/ibsimu_v3_mesh_check_ibsimu.exe",
+    "ucrt64_ibsimu_build_and_read": "passed_296_rows_minus5_to_290mm",
+    "mapped_harness_exe": "results/ibsimu_v3_mesh_check_mapped.exe",
+    "mapped_harness_status": "verified_write_readback_min_-998.215_max_0",
+    "meshscalarfield_setter": "operator()(int32_t, int32_t, int32_t)"
+  },
+  "harness_cpp": "results/ibsimu_v3_mesh_check.cpp",
+  "targets": [
+    {
+      "V_acc_V": 2500.0,
+      "alphas_rad": [
+        0.001,
+        0.003,
+        0.005
+      ],
+      "expected_crossing_z_m": 0.19899249999999996,
+      "expected_min_r_z_m": 0.19884499999999997,
+      "expected_larmor_rot_deg": 53.025536943148296
+    },
+    {
+      "V_acc_V": 5000.0,
+      "alphas_rad": [
+        0.001,
+        0.003,
+        0.005
+      ],
+      "expected_crossing_z_m": 0.29,
+      "expected_min_r_z_m": 0.28985249999999996,
+      "expected_larmor_rot_deg": 40.49461853966509
+    }
+  ],
+  "ez_fd_audit": {
+    "max_abs_diff_v_per_m": 60108.122,
+    "max_diff_index": 5,
+    "max_diff_z_mm": 0.0,
+    "diagnosis": "localized_extremum_and_entry_gradient_plus_mid_band_0.65_to_0.77_ratio_not_unit_bug"
+  },
+  "bz_placeholder_audit": {
+    "min_t": 2.9554e-18,
+    "max_t": 0.00669434,
+    "is_placeholder": true,
+    "needs_field_sign_check": true
+  },
+  "reference_larmor_estimates": {
+    "peak_bz_t": 0.00669434,
+    "5000V_r_larmor_m": 0.035619,
+    "2500V_r_larmor_m": 0.0251864,
+    "note": "uniform-peak-Bz gyro-radius sanity only; not integrated focal length"
+  },
+  "ibsimu_cyl_trace_5000v": {
+    "exe": "results/ibsimu_v3_trace_5000v_cyl.exe",
+    "nodecount": 9472,
+    "flown": 3,
+    "bad_definitions": 0,
+    "total_steps": 48,
+    "steps_per_particle_ave": 16,
+    "is_placeholder_bz": true
+  },
+  "ibsimu_cyl_trace_5000v_zeroE": {
+    "exe": "results/ibsimu_v3_trace_5000v_cyl_zeroE.exe",
+    "total_steps": 1568,
+    "z_max_m": 0.054985,
+    "z_end_m": -0.005,
+    "vz_reversed_exact": true,
+    "w_end": 0.0,
+    "is_placeholder_bz": true
+  },
+  "ibsimu_cyl_trace_5000v_zeroE_t1e7": {
+    "exe": "results/ibsimu_v3_trace_5000v_cyl_zeroE_t1e7.exe",
+    "set_max_time_s": 1e-07,
+    "end_t_s": 2.864e-09,
+    "total_steps": 1568,
+    "z_range_m": [
+      -0.005,
+      0.054985
+    ],
+    "end_z_m": -0.005,
+    "end_vz_mps": -41938000.0,
+    "max_time_ruled_out": true
+  },
+  "ibsimu_cyl_trace_5000v_isoE0": {
+    "exe": "results/ibsimu_v3_trace_5000v_cyl_isoE0.exe",
+    "particles": [
+      {
+        "particle": "Particle 0",
+        "stat": "PARTICLE_OUT",
+        "pts": 518,
+        "t_end": 2.86403e-09,
+        "z_min": -0.005,
+        "z_max": 0.0549853,
+        "z_end": -0.005,
+        "vz_end": -41938300.0,
+        "w_min": 0.0,
+        "w_max": 0.0
+      },
+      {
+        "particle": "Particle 1",
+        "stat": "PARTICLE_OUT",
+        "pts": 534,
+        "t_end": 2.86393e-09,
+        "z_min": -0.005,
+        "z_max": 0.0549789,
+        "z_end": -0.005,
+        "vz_end": -41938300.0,
+        "w_min": 0.0,
+        "w_max": 0.0
+      },
+      {
+        "particle": "Particle 2",
+        "stat": "PARTICLE_OUT",
+        "pts": 519,
+        "t_end": 2.86384e-09,
+        "z_min": -0.005,
+        "z_max": 0.0549702,
+        "z_end": -0.005,
+        "vz_end": -41938300.0,
+        "w_min": 0.0,
+        "w_max": 0.0
+      }
+    ],
+    "turnaround_persists_when_epot_zero": true,
+    "is_placeholder_bz": true
+  },
+  "ibsimu_cyl_trace_5000v_bz001_e0": {
+    "exe": "results/ibsimu_v3_trace_5000v_cyl_bz001_e0.exe",
+    "step_count_limited": 3,
+    "total_steps": 3000,
+    "particles": [
+      {
+        "particle": "Particle 0",
+        "stat": "PARTICLE_NSTP",
+        "pts": 1001,
+        "t_end": 1.61017e-15,
+        "z_min": -2.47335e-10,
+        "z_max": 2.4519e-10,
+        "z_end": 1.73798e-11,
+        "vz_end": -41834200.0,
+        "r_min": 0.002,
+        "r_max": 0.002,
+        "w_min": 0.0,
+        "w_max": 0.0,
+        "w_end": 0.0
+      },
+      {
+        "particle": "Particle 1",
+        "stat": "PARTICLE_NSTP",
+        "pts": 1001,
+        "t_end": 1.61016e-15,
+        "z_min": -2.4783e-10,
+        "z_max": 2.44655e-10,
+        "z_end": 1.68857e-11,
+        "vz_end": -41834400.0,
+        "r_min": 0.002,
+        "r_max": 0.002,
+        "w_min": 0.0,
+        "w_max": 0.0,
+        "w_end": 0.0
+      },
+      {
+        "particle": "Particle 2",
+        "stat": "PARTICLE_NSTP",
+        "pts": 1001,
+        "t_end": 1.61015e-15,
+        "z_min": -2.48327e-10,
+        "z_max": 2.44163e-10,
+        "z_end": 1.63919e-11,
+        "vz_end": -41834700.0,
+        "r_min": 0.002,
+        "r_max": 0.002,
+        "w_min": 0.0,
+        "w_max": 0.0,
+        "w_end": 0.0
+      }
+    ],
+    "is_placeholder_bz": true
+  },
+  "ibsimu_cyl_bz_threshold_check": {
+    "bz0_e0": {
+      "status": "PARTICLE_OUT",
+      "z_range": [
+        0.0,
+        0.29
+      ],
+      "pts": 8,
+      "t_end": 6.915e-09,
+      "w_zero": true
+    },
+    "bz1e4_e0": {
+      "status": "PARTICLE_NSTP",
+      "z_range": [
+        0.0,
+        0.0
+      ],
+      "pts": 20001,
+      "t_end": 3.22e-12,
+      "w_zero": true
+    },
+    "blocker": "calculate_dt_gyro_stiffness_in_MODE_CYL"
+  },
+  "rk4_zero_bz_baseline": {
+    "5000V_ref_z_0p29m": [
+      {
+        "alpha_mrad": 1.0,
+        "z_end": 0.2900000000000002,
+        "r_end": 0.002290000096666663,
+        "vr_end": 41938.30210344121
+      },
+      {
+        "alpha_mrad": 3.0,
+        "z_end": 0.2900000000000002,
+        "r_end": 0.002870002610009286,
+        "vr_end": 125815.24181797066
+      },
+      {
+        "alpha_mrad": 5.0,
+        "z_end": 0.2900000000000002,
+        "r_end": 0.0034500120834542562,
+        "vr_end": 209693.1880661775
+      }
+    ],
+    "2500V_ref_z_0p199m": [
+      {
+        "alpha_mrad": 1.0,
+        "z_end": 0.19900000000000015,
+        "r_end": 0.0021990000663333308,
+        "vr_end": 29654.85780879333
+      },
+      {
+        "alpha_mrad": 3.0,
+        "z_end": 0.19900000000000015,
+        "r_end": 0.002597001791006372,
+        "vr_end": 88964.81066611235
+      },
+      {
+        "alpha_mrad": 5.0,
+        "z_end": 0.19900000000000015,
+        "r_end": 0.002995008291749645,
+        "vr_end": 148275.47525022016
+      }
+    ],
+    "is_placeholder_bz": true,
+    "needs_field_sign_check": true
+  },
+  "rk4_axisym_bz_dry_run": {
+    "is_placeholder_bz": true,
+    "needs_field_sign_check": true,
+    "5000V_ref_z_0p29m": [
+      {
+        "alpha_mrad": 1.0,
+        "z_end": 0.2900000000000007,
+        "r_end": 0.003759618574219379,
+        "vz_end": 38824768.0320678,
+        "vr_end": 1639280.680674934,
+        "v_theta_end": 16610.374275799884
+      },
+      {
+        "alpha_mrad": 3.0,
+        "z_end": 0.2900000000000007,
+        "r_end": 1.3498931519411515e+22,
+        "vz_end": 2.3069875478228727e+46,
+        "vr_end": -4.619443009790234e+46,
+        "v_theta_end": 8.317835703799725e+28
+      },
+      {
+        "alpha_mrad": 5.0,
+        "z_end": 0.13400000000000178,
+        "r_end": 0.0,
+        "vz_end": NaN,
+        "vr_end": NaN,
+        "v_theta_end": -24647389882196.824
+      }
+    ],
+    "2500V_ref_z_0p199m": [
+      {
+        "alpha_mrad": 1.0,
+        "z_end": 0.19900000000000365,
+        "r_end": 0.0013464655043172401,
+        "vz_end": 28738618.845148027,
+        "vr_end": 529156.1278303916,
+        "v_theta_end": -297108.1778487751
+      },
+      {
+        "alpha_mrad": 3.0,
+        "z_end": 0.19900000000000365,
+        "r_end": 0.0015032195448569153,
+        "vz_end": 28436814.84675339,
+        "vr_end": 561036.2310242511,
+        "v_theta_end": -205032.99003308325
+      },
+      {
+        "alpha_mrad": 5.0,
+        "z_end": 0.19900000000000365,
+        "r_end": 0.0016849272009525063,
+        "vz_end": 28118872.71024772,
+        "vr_end": 629200.8575812171,
+        "v_theta_end": -112236.29121304268
+      }
+    ]
+  },
+  "rk4_time_stepped_dry_run": {
+    "is_placeholder_bz": true,
+    "needs_field_sign_check": true,
+    "5000V_best": {
+      "b_scale": 0.4,
+      "rms_r_end": 0.00036271815667372254,
+      "mean_min_z": 0.12107811284495236,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.2900025429689151,
+          "r_end": 0.00026552755058640106,
+          "min_r": 4.18248523784034e-06,
+          "min_z": 0.11989537275958091,
+          "v_theta_end": 37783.996478067274
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.29004145943767046,
+          "r_end": 0.00034335757629018015,
+          "min_r": 4.31530113158571e-06,
+          "min_z": 0.12115340848119804,
+          "v_theta_end": 29556.49081794194
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.28989077690892384,
+          "r_end": 0.0004541960790518438,
+          "min_r": 3.7699914264161286e-06,
+          "min_z": 0.12218555729407812,
+          "v_theta_end": 22836.99372902734
+        }
+      ]
+    },
+    "2500V_best": {
+      "b_scale": 1.25,
+      "rms_r_end": 0.0012621514743807747,
+      "mean_min_z": 0.09170872152189051,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.19900738771163193,
+          "r_end": 0.0011845308010840817,
+          "min_r": 0.00020817057678550706,
+          "min_z": 0.09148670138093593,
+          "v_theta_end": 1119751.0649122251
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.19902344271446365,
+          "r_end": 0.0012481418297708268,
+          "min_r": 0.00020479351215514326,
+          "min_z": 0.09170886978525951,
+          "v_theta_end": 1094211.5896359135
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.19902125263154113,
+          "r_end": 0.00134837227311456,
+          "min_r": 0.00020136385591547942,
+          "min_z": 0.09193059339947611,
+          "v_theta_end": 1062449.906148747
+        }
+      ]
+    }
+  },
+  "axis_grid_mag_cal_audit": {
+    "source_csv": "results\\v3_ibsimu_axis_grid_mag_cal.csv",
+    "rows": 296,
+    "z_range_m": [
+      -0.005,
+      0.29
+    ],
+    "ez_range_V_per_m": [
+      -33055.332649197975,
+      210702.417
+    ],
+    "bz_abs_max_T": 0.0066943359374999995,
+    "bz_usable_for_lens": true
+  },
+  "external_bz_gate": {
+    "is_placeholder_bz": true,
+    "needs_field_sign_check": true,
+    "action_required": "Provide FEMM/Elmer/measured Bz(z) CSV with |Bz| >> 1e-6 T and dBz/dz for RK4 + sign check"
+  },
+  "rk4_csv_bz_run": {
+    "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "bz_peak_z_m": 0.18,
+    "bz_peak_T": 0.0066943359374999995,
+    "is_placeholder_bz": false,
+    "needs_field_sign_check": true,
+    "5000V_best": {
+      "b_scale": 1.0,
+      "rms_r_end": 0.0,
+      "mean_min_z": 0.2298297816480077,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.2900112286780222,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.22490114303630557,
+          "v_theta_end": 0.006849454571342255
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.29003835145356777,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.22997268220299996,
+          "v_theta_end": 0.006849454571342255
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.29006247284308767,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.23461551970471764,
+          "v_theta_end": 0.006849454571342255
+        }
+      ]
+    },
+    "2500V_best": {
+      "b_scale": 1.5,
+      "rms_r_end": 0.0,
+      "mean_min_z": 0.18790006641483323,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.1990290236768323,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.18698916547741698,
+          "v_theta_end": 0.010274181857013382
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.19905263265654768,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.18793169871764953,
+          "v_theta_end": 0.010274181857013382
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.19901096066168772,
+          "r_end": 0.0,
+          "min_r": 0.0,
+          "min_z": 0.1887793350494332,
+          "v_theta_end": 0.010274181857013382
+        }
+      ]
+    }
+  },
+  "rk4_csv_bz_signed_r_fine_scan": {
+    "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "is_placeholder_bz": false,
+    "needs_field_sign_check": true,
+    "5000V_best": {
+      "b_scale": 0.73,
+      "rms_abs_r_end": 0.00022575860731748745,
+      "total_crossings": 2,
+      "mean_min_z": 0.2823218647465237,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.2900511415999405,
+          "r_end": -0.0003100499378557179,
+          "abs_r_end": 0.0003100499378557179,
+          "min_abs_r": 4.821744298716572e-07,
+          "min_abs_z": 0.2694912213676077,
+          "crossings": 1,
+          "v_theta_end": -0.4965607679186841
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.29003878598567956,
+          "r_end": -3.735213436923546e-05,
+          "abs_r_end": 3.735213436923546e-05,
+          "min_abs_r": 2.5154679312258183e-07,
+          "min_abs_z": 0.2874485682854081,
+          "crossings": 1,
+          "v_theta_end": -0.0598214776502905
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.29002580458655525,
+          "r_end": 0.0002353182959897563,
+          "abs_r_end": 0.0002353182959897563,
+          "min_abs_r": 0.0002353182959897563,
+          "min_abs_z": 0.29002580458655525,
+          "crossings": 0,
+          "v_theta_end": 0.37687424601085334
+        }
+      ]
+    },
+    "2500V_best": {
+      "b_scale": 1.11,
+      "rms_abs_r_end": 6.244314329461356e-05,
+      "total_crossings": 2,
+      "mean_min_z": 0.19843840033037138,
+      "rows": [
+        {
+          "alpha_mrad": 1.0,
+          "z_end": 0.19903249530271439,
+          "r_end": -7.962451292574706e-05,
+          "abs_r_end": 7.962451292574706e-05,
+          "min_abs_r": 6.061191814146574e-07,
+          "min_abs_z": 0.19737456592542615,
+          "crossings": 1,
+          "v_theta_end": -35788.86329189287
+        },
+        {
+          "alpha_mrad": 3.0,
+          "z_end": 0.19904595986121223,
+          "r_end": -5.574149682955857e-06,
+          "abs_r_end": 5.574149682955857e-06,
+          "min_abs_r": 1.8650039319731662e-07,
+          "min_abs_z": 0.19893815832893846,
+          "crossings": 1,
+          "v_theta_end": -2504.0815754932337
+        },
+        {
+          "alpha_mrad": 5.0,
+          "z_end": 0.19900247673674948,
+          "r_end": 7.29815334874821e-05,
+          "abs_r_end": 7.29815334874821e-05,
+          "min_abs_r": 7.29815334874821e-05,
+          "min_abs_z": 0.19900247673674948,
+          "crossings": 0,
+          "v_theta_end": 32841.97476285464
+        }
+      ]
+    },
+    "sign_flip_check": {
+      "5000V_neg_rms_abs_r_end": 0.0023104917673607756,
+      "2500V_neg_rms_abs_r_end": 0.004007556750815364
+    }
+  },
+  "rk4_cart_3d_audit": {
+    "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "is_placeholder_bz": false,
+    "needs_field_sign_check": true,
+    "results": {
+      "5000V@0.29m": {
+        "opt_b_scale": 1.2111,
+        "rms_rho": 0.00014187041640234172,
+        "max_lz_norm_err": 1.8507626959753184e-06,
+        "rows": [
+          {
+            "alpha_mrad": 1.0,
+            "z_end": 0.28995494240678343,
+            "rho_end": 0.00018517982085602434,
+            "min_rho": 4.0108256150676765e-07,
+            "min_z": 0.2812206588781763,
+            "theta_end_deg": -126.21967878882315,
+            "v_theta_end": -646.7699921960177,
+            "lz_norm_err": 1.4290152717907487e-06
+          },
+          {
+            "alpha_mrad": 3.0,
+            "z_end": 0.28994410103257884,
+            "rho_end": 1.1969771255081967e-05,
+            "min_rho": 3.5535700726115124e-07,
+            "min_z": 0.28943673233791056,
+            "theta_end_deg": -125.56915961588119,
+            "v_theta_end": -11512.951823954223,
+            "lz_norm_err": 1.6429829644230347e-06
+          },
+          {
+            "alpha_mrad": 5.0,
+            "z_end": 0.2899322728669588,
+            "rho_end": 0.0001610801157013281,
+            "min_rho": 0.0001610801157013281,
+            "min_z": 0.2899322728669588,
+            "theta_end_deg": 53.69953937935537,
+            "v_theta_end": -963.2815944357357,
+            "lz_norm_err": 1.8507626959753184e-06
+          }
+        ]
+      },
+      "2500V@0.199m": {
+        "opt_b_scale": 2.08,
+        "rms_rho": 4.021072553764025e-05,
+        "max_lz_norm_err": 4.129789354347118e-05,
+        "rows": [
+          {
+            "alpha_mrad": 1.0,
+            "z_end": 0.19886830937717165,
+            "rho_end": 3.172997247654846e-05,
+            "min_rho": 5.865078890772768e-07,
+            "min_z": 0.19847157346482733,
+            "theta_end_deg": -73.71403176238398,
+            "v_theta_end": -16743.838271294044,
+            "lz_norm_err": 2.334691368577742e-05
+          },
+          {
+            "alpha_mrad": 3.0,
+            "z_end": 0.19882724129582247,
+            "rho_end": 1.4258051160975307e-05,
+            "min_rho": 1.4258051160975307e-05,
+            "min_z": 0.19882724129582247,
+            "theta_end_deg": 102.44919398797657,
+            "v_theta_end": -119795.71791062652,
+            "lz_norm_err": 3.170898692554556e-05
+          },
+          {
+            "alpha_mrad": 5.0,
+            "z_end": 0.19878056459113788,
+            "rho_end": 6.033758504049354e-05,
+            "min_rho": 6.033758504049354e-05,
+            "min_z": 0.19878056459113788,
+            "theta_end_deg": 104.49829253304401,
+            "v_theta_end": 10725.37841548984,
+            "lz_norm_err": 4.129789354347118e-05
+          }
+        ]
+      }
+    }
+  },
+  "is_placeholder_bz": false,
+  "needs_field_sign_check": false,
+  "active_rk4_baseline": {
+    "solver": "3d_cartesian_lorentz_rk4",
+    "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "use_ez": false,
+    "ez_note": "use_ez=True degraded rms_rho (5000V: 1.42e-4 -> 4.35e-4, 2500V: 4.02e-5 -> 5.88e-4) and shifted vz/v0 to 1.096/1.181; align potential origin before enabling.",
+    "5000V_ref_z_0p29m": {
+      "b_scale": 1.2111,
+      "rms_rho_m": 0.00014187,
+      "cross_z_m": {
+        "1.0": 0.2813,
+        "3.0": 0.2894,
+        "5.0": null
+      }
+    },
+    "2500V_ref_z_0p199m": {
+      "b_scale": 2.08,
+      "rms_rho_m": 4.0211e-05,
+      "cross_z_m": {
+        "1.0": 0.1908,
+        "3.0": 0.1908,
+        "5.0": 0.1908
+      }
+    }
+  }
+}

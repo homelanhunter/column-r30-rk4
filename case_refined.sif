@@ -1,0 +1,77 @@
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "elmer_mesh"
+  Results Directory "results"
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Axi Symmetric
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Post File = "column_r30_refined.ep"
+End
+
+Constants
+  Permittivity Of Vacuum = 8.8542e-12
+End
+
+Body 1
+  Target Bodies(1) = 1
+  Name = "VacuumDomain"
+  Equation = 1
+  Material = 1
+End
+
+Material 1
+  Name = "Vacuum"
+  Relative Permittivity = 1.0
+End
+
+Equation 1
+  Name = "Electrostatics"
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Exec Solver = Always
+  Equation = "Stat Elec Solver"
+  Procedure = "StatElecSolve" "StatElecSolver"
+  Variable = Potential
+  Calculate Electric Field = True
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStab
+  Linear System Max Iterations = 1000
+  Linear System Convergence Tolerance = 1.0e-10
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 1
+  Name = "Outer_Ref"
+  Potential = 0.0
+End
+
+Boundary Condition 2
+  Target Boundaries(2) = 3 4
+  Name = "Gun_Suppressor"
+  Potential = -1000.0
+End
+
+Boundary Condition 3
+  Target Boundaries(2) = 5 6
+  Name = "CL_Bias"
+  Potential = -500.0
+End
+
+Boundary Condition 4
+  Target Boundaries(2) = 7 8
+  Name = "OL_Bias"
+  Potential = -200.0
+End
+
+Boundary Condition 5
+  Target Boundaries(1) = 9
+  Name = "E_Lens"
+  Potential = 0.0
+End

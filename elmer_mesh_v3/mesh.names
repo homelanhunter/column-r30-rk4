@@ -1,0 +1,19 @@
+! ----- names for bodies -----
+$ suppressor = 1
+$ anode = 2
+$ CL_top = 3
+$ CL_bot = 4
+$ OL_outer = 5
+$ OL_inner = 6
+$ E_lens = 7
+$ vacuum = 8
+! ----- names for boundaries -----
+$ outer_boundary = 9
+$ axis_rz = 10
+$ suppressor_bnd = 11
+$ anode_bnd = 12
+$ CL_top_bnd = 13
+$ CL_bot_bnd = 14
+$ OL_outer_bnd = 15
+$ OL_inner_bnd = 16
+$ E_lens_bnd = 17

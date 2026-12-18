@@ -1,0 +1,35 @@
+Ion Beam Simulator 1.0.6dev (09beedb)
+Constructing geometry
+  origo     =       -0.005            0            0
+  size      =          296           32            1
+  max       =         0.29        0.031            0
+  h         = 0.001
+  nodecount = 9472
+  Done
+Calculating efield
+Calculating particle trajectories
+  Using solid collision model
+  Using non-relativistic iterator
+    0 / 3END #1 ptr=0x14b48b9be30
+END #2 ptr=0x14b48b8faf0
+END #3 ptr=0x14b48b9bdc0
+    3 / 3 Done
+  Finalizing space charge density map (PIC method)
+  Particle histories (3 total):
+    flown = 3
+    time limited = 0
+    step count limited = 0
+    bad definitions = 0
+    beam to boundary 1 = 0 A (3 particles)
+    beam to boundary 2 = 0 A (0 particles)
+    beam to boundary 3 = 0 A (0 particles)
+    beam to boundary 4 = 0 A (0 particles)
+    beam to boundary 5 = 0 A (0 particles)
+    beam to boundary 6 = 0 A (0 particles)
+    total steps = 48
+    steps per particle (ave) = 16
+  time used = 0.001 s (0.001203 s realtime)
+Cyl trace complete: 5000V alphas=[1,3,5] mrad, count=3 (is_placeholder_bz=true; ref z_focus~0.29m)
+Saving ParticleDataBaseCyl to file 'results/pdb_5000v_cyl.dat'.
+Ending simulation
+  time used = 0.003 s (0.003167 s realtime)

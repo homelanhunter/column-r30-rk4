@@ -1,0 +1,16 @@
+﻿{
+    "timestamp":  "2026-12-18 16:07:59",
+    "elmer_axis_rows":  92,
+    "inner_rows":  90,
+    "V_min":  -999.998908,
+    "V_max":  -0.172667,
+    "V_at_m5mm":  "-999.921516",
+    "V_at_290mm":  "-96.280465",
+    "ibsimu_status":  "MISSING_AXIS_CSV",
+    "Ez_min":  -33096.0524,
+    "Ez_max":  11342.8457,
+    "split74_ref_file":  "column_r30_split_fields_multi_fixed.csv",
+    "split74_all_rms_V":  304.359,
+    "split74_inner_rms_V":  33.111,
+    "split74_max_abs_dV":  999.922
+}

@@ -1,0 +1,35 @@
+{
+  "version": "v3_mag",
+  "bz_source": "placeholder_gaussian_solenoid",
+  "is_placeholder": true,
+  "reference_V_acc_V": 5000.0,
+  "grid_points": 296,
+  "Bz_range_T": [
+    2.2073867474954915e-17,
+    0.05
+  ],
+  "integral_Bz_dz_T_m": 0.0027572903081859164,
+  "integral_Bz2_dz_T2_m": 9.745979139961633e-05,
+  "larmor_rotation_rad": 5.278823989823816,
+  "larmor_rotation_deg": 302.45433540931487,
+  "mag_inv_focal_length_proxy_per_m": 357.2192483496106,
+  "output_grid_csv": "results/v3_ibsimu_axis_grid_mag.csv",
+  "formula_fix": "non_relativistic_e_over_8m",
+  "phi_eff_V": 5998.215107041817,
+  "mag_inv_focal_length_per_m": 357.2192483496106,
+  "mag_focal_length_m": 0.0027994012210151107,
+  "coupled_paraxial_5000V": {
+    "electrostatic_only": {
+      "final_r_m": 5.968637915229028e-05,
+      "min_abs_r_m": 5.970534285966887e-05,
+      "min_r_z_m": 0.29,
+      "first_crossing_z_m": null
+    },
+    "electrostatic_plus_mag": {
+      "final_r_m": 0.00031872079487348093,
+      "min_abs_r_m": 1.603697319025426e-07,
+      "min_r_z_m": 0.20518749999999997,
+      "first_crossing_z_m": 0.17229499999999998
+    }
+  }
+}

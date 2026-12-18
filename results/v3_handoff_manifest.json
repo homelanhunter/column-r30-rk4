@@ -1,0 +1,74 @@
+{
+  "version": "v3",
+  "ibsimu_grid_points": 296,
+  "ibsimu_grid_range_mm": [
+    -5.0,
+    290.0
+  ],
+  "artifacts_present": {
+    "elmer3797_v3_status.json": true,
+    "column_r30_refined_v3_fields.csv": true,
+    "refined_3797nodes_v3_axis_Vz_Ez.csv": true,
+    "v3_paraxial_rays.csv": true,
+    "v3_optics_progression.json": true,
+    "v3_spot_budget_5000V.json": true,
+    "v3_spot_budget_sweep.json": true,
+    "v3_ibsimu_axis_grid.csv": true,
+    "v3_ibsimu_axis_grid_mag.csv": true,
+    "v3_mag_optics_summary.json": true,
+    "v3_ibsimu_axis_grid_mag_cal.csv": true,
+    "v3_mag_optics_summary_cal.json": true,
+    "v3_mag_handoff_note.md": true,
+    "v3_mag_voltage_sweep.json": true,
+    "elmer3797_baseline_status.json": true,
+    "column_r30_refined_v2_fields.csv": true,
+    "refined_3797nodes_axis_Vz_Ez.csv": true,
+    "v3_ibsimu_check_spec.json": true,
+    "v3_nonparaxial_cross_check.json": true,
+    "ibsimu_v3_nonparaxial_stub.cpp": true,
+    "v3_nonparaxial_ablation.json": true,
+    "v3_ez_sign_audit.json": true,
+    "v3_real_mag_intake_template.json": true,
+    "ibsimu_v3_mesh_check.cpp": true,
+    "ibsimu_v3_validation_plan.json": true,
+    "ibsimu_v3_mesh_check_ibsimu.exe": true
+  },
+  "magnetic_status": {
+    "is_placeholder": true,
+    "calibrated_summary": "results/v3_mag_optics_summary_cal.json",
+    "calibrated_grid": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "voltage_sweep": "results/v3_mag_voltage_sweep.json",
+    "handoff_note": "results/v3_mag_handoff_note.md",
+    "preserved_raw_placeholder_summary": "results/v3_mag_optics_summary.json",
+    "real_field_intake_template": "results/v3_real_mag_intake_template.json",
+    "real_field_status": "pending_external_export_no_local_bz_found"
+  },
+  "regression_baseline_preserved": true,
+  "ibsimu_check": {
+    "spec_file": "results/v3_ibsimu_check_spec.json",
+    "grid_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv",
+    "is_placeholder_magnetic": true,
+    "target_voltages_V": [
+      2500.0,
+      5000.0
+    ],
+    "local_ibsimu_binary_or_script_found": false,
+    "validation_plan": "results/ibsimu_v3_validation_plan.json",
+    "harness_cpp": "results/ibsimu_v3_mesh_check.cpp",
+    "reader_status": "verified_296_rows",
+    "exe": "results/ibsimu_v3_mesh_check_ibsimu.exe",
+    "mapped_exe": "results/ibsimu_v3_mesh_check_mapped.exe",
+    "last_run_status": "passed_with_placeholder_bz_and_larmor_sanity",
+    "cyl_trace_5000v_exe": "results/ibsimu_v3_trace_5000v_cyl.exe",
+    "cyl_trace_5000v_status": "passed_flown_3_placeholder_bz"
+  },
+  "nonparaxial_check": {
+    "file": "results/v3_nonparaxial_parallel_check.json",
+    "ablation_file": "results/v3_nonparaxial_ablation.json",
+    "stub_cpp": "results/ibsimu_v3_nonparaxial_stub.cpp",
+    "status": "needs_field_sign_check",
+    "note": "Ez/V sign audit passed (293/294, ratio ~0.994); axial-gradient RK4 still diverges from paraxial foci (0.199m/0.290m). Freeze RK4 sign-off and validate on IBSimu 2D/axisymmetric mesh after replacing placeholder Bz_T.",
+    "ez_sign_audit_file": "results/v3_ez_sign_audit.json",
+    "ez_sign_match_ratio": "293/294"
+  }
+}

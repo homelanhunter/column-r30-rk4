@@ -1,0 +1,23 @@
+{
+  "source_fields": "results/column_r30_refined_v3_fields.csv",
+  "source_axis": "results/refined_3797nodes_v3_axis_Vz_Ez.csv",
+  "mode": "electrostatic_paraxial_first_pass",
+  "reference_V_acc_V": 5000.0,
+  "axis_z_range_m": [
+    -0.005,
+    0.29
+  ],
+  "axis_V_range_V": [
+    -999.933189,
+    0.0
+  ],
+  "axis_Ez_range_V_per_m": [
+    -33114.6531,
+    210702.417
+  ],
+  "first_axis_crossing_z_m": null,
+  "final_r_para_m": 5.8933179233107136e-05,
+  "Cc_integral_proxy_m": 1.7946480574030603,
+  "Cs_integral_proxy_m": 0.42592195545284073,
+  "trajectory_csv": "results/v3_paraxial_rays.csv"
+}
