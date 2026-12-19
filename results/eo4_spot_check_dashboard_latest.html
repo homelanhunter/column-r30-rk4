@@ -606,7 +606,304 @@ fetch("./optics_config.json", { cache: "no-store" })
 window.__PROJECT_SPOT_FOCUS__ = {"audit": {"rows": 296, "max_abs_Bz_diff_T": 0.0, "max_abs_V_diff_V": 0.0, "ez_changed_rows": 3, "ez_changes_summary": [{"z_mm": -1.0, "base_Ez": 210642.93548445223, "cand_Ez": 183081.002272, "delta": -27561.93321245222}, {"z_mm": 0.0, "base_Ez": 16902.036433737976, "cand_Ez": 77010.1580205, "delta": 60108.121586762034}, {"z_mm": 1.0, "base_Ez": -21755.28941369459, "cand_Ez": -16537.6419177, "delta": 5217.647495994592}]}, "ez_sign": -1.0, "dt_s": 5e-13, "cases": {"5000": {"base_ez_false": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.660946013654029e-05, "d50_rho_m": 5.999533314665654e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.000870233691364423, "d50_rho_m": 0.0006678256327307165, "n_rays": 36}}, "base_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.661028190223976e-05, "d50_rho_m": 6.0618507530108484e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.0008736176519753853, "d50_rho_m": 0.0006699216333059169, "n_rays": 36}}, "cand_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.661028190223975e-05, "d50_rho_m": 6.0618507530108484e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.0008736176519753846, "d50_rho_m": 0.0006699216333059177, "n_rays": 36}}}, "2500": {"base_ez_false": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.663456651013355e-05, "d50_rho_m": 6.341211370678449e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006784925510075941, "d50_rho_m": 0.0005014959693638829, "n_rays": 36}}, "base_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.665499831242361e-05, "d50_rho_m": 6.459605207384032e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006707657621519548, "d50_rho_m": 0.0004949634512149383, "n_rays": 36}}, "cand_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.665499831242363e-05, "d50_rho_m": 6.459605207383978e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006707657621519552, "d50_rho_m": 0.0004949634512149395, "n_rays": 36}}}}};
 window.__PROJECT_EZ_EVAL__ = {"base_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv", "cand_csv": "results/v3_ibsimu_axis_grid_mag_cal_ez_cand.csv", "ez_sign": -1.0, "dt_s": 5e-13, "audit": {"rows": 296, "max_abs_Bz_diff_T": 0.0, "max_abs_V_diff_V": 0.0, "ez_changed_rows": 3, "ez_changes_summary": [{"z_mm": -1.0, "base_Ez": 210642.93548445223, "cand_Ez": 183081.002272, "delta": -27561.93321245222}, {"z_mm": 0.0, "base_Ez": 16902.036433737976, "cand_Ez": 77010.1580205, "delta": 60108.121586762034}, {"z_mm": 1.0, "base_Ez": -21755.28941369459, "cand_Ez": -16537.6419177, "delta": 5217.647495994592}]}, "cases": {"5000": {"z_end_m": 0.29, "base_use_ez_false": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14070, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29001333348879743, "final_rho_m": 0.0014886175684345675, "rms_rho_m": 0.0013322204442205916, "final_vz_over_v0": 0.9999933615437249, "max_vz_over_v0": 0.9999933615437249, "min_vz_over_v0": 0.9996525756171468}, "base_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14168, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29000687963761457, "final_rho_m": 0.001500350284713026, "rms_rho_m": 0.001344729643578746, "final_vz_over_v0": 1.0051189416699977, "max_vz_over_v0": 1.0051189416699977, "min_vz_over_v0": 0.8988096680355171}, "cand_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14222, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29001976378376176, "final_rho_m": 0.0014953940410978679, "rms_rho_m": 0.001347286535509779, "final_vz_over_v0": 1.0013639226781514, "max_vz_over_v0": 1.0013639226781514, "min_vz_over_v0": 0.8954103175895558}}, "2500": {"z_end_m": 0.199, "base_use_ez_false": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 13761, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.1990104099135986, "final_rho_m": 0.0015432277955138164, "rms_rho_m": 0.001138700733491761, "final_vz_over_v0": 0.9996677729814836, "max_vz_over_v0": 0.9999500004166652, "min_vz_over_v0": 0.9993823768368412}, "base_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14093, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.1990042068822874, "final_rho_m": 0.001587280050408504, "rms_rho_m": 0.0011678942390161416, "final_vz_over_v0": 1.0096491997785217, "max_vz_over_v0": 1.0101364152207453, "min_vz_over_v0": 0.784740347883948}, "cand_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14203, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.19900759981396768, "final_rho_m": 0.0015921271732161075, "rms_rho_m": 0.0011759971870262866, "final_vz_over_v0": 1.0021351269593797, "max_vz_over_v0": 1.0026314452502323, "min_vz_over_v0": 0.7769296198835653}}}};
 window.__PROJECT_RK4_REPRO__ = {"solver": "3d_cartesian_lorentz_rk4", "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv", "use_ez": false, "5000V_ref_z_0p29m": {"b_scale": 1.2111, "z_target_m": 0.29, "rms_rho_m": 0.00014187191333457416, "cross_z_m": {"1.0": 0.2813, "3.0": 0.2894, "5.0": null}, "rows": [{"alpha_mrad": 1.0, "rho_end_m": 0.00018513839442487403, "min_z_m": 0.2813, "cross_z_m": 0.2813, "vz_over_v0": 0.9998}, {"alpha_mrad": 3.0, "rho_end_m": 1.1921491213186051e-05, "min_z_m": 0.2894, "cross_z_m": 0.2894, "vz_over_v0": 0.9997}, {"alpha_mrad": 5.0, "rho_end_m": 0.00016113526099731387, "min_z_m": 0.2899, "cross_z_m": null, "vz_over_v0": 0.9997}]}, "2500V_ref_z_0p199m": {"b_scale": 2.08, "z_target_m": 0.199, "rms_rho_m": 4.021072553764025e-05, "cross_z_m": {"1.0": 0.1908, "3.0": 0.1908, "5.0": 0.1908}, "rows": [{"alpha_mrad": 1.0, "rho_end_m": 3.172997247654846e-05, "min_z_m": 0.1985, "cross_z_m": 0.1908, "vz_over_v0": 0.9968}, {"alpha_mrad": 3.0, "rho_end_m": 1.4258051160975307e-05, "min_z_m": 0.1988, "cross_z_m": 0.1908, "vz_over_v0": 0.9958}, {"alpha_mrad": 5.0, "rho_end_m": 6.033758504049354e-05, "min_z_m": 0.1988, "cross_z_m": 0.1908, "vz_over_v0": 0.9947}]}};
-window.__LOCAL_AI_NOTE__ = "根據 5000V 與 2500V 的 aborted_rays 資料，發現其 z_m、rms_rho_m 及 d50_rho_m 等參數皆已收敛，且与 base_ez_true 及 cand_ez_true 之间的差异极小，显示系统稳定。  \n由于 z_window_m、rms_rho_m 及 d50_rho_m 等参数均已收敛至稳定值，且与 2500V 的结果差异微小，因此可确认 5000V 与 2500V 的系统状态一致，无显著异常。  \n综合判断 5000V 與 2500V 的系統狀態，发现其 z_m、rms_rho_m 及 d50_rho_m 等參數皆已收敛，且与 2500V 的結果差異極小，表示系统穩定無異常。";
+window.__LOCAL_AI_NOTE__ = "";
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="eo4-extra-inputs-wiring">
+(() => {
+  if (window.__EO4_EXTRA_WIRED__) return;
+  window.__EO4_EXTRA_WIRED__ = true;
+
+  const IDS = {
+    vsource: "inp-vsource-nm",
+    cone: "inp-cone-mrad",
+    clMur: "inp-cl-mur",
+    olMur: "inp-ol-mur",
+  };
+  const BEAM_INDICES = [5, 6, 8, 9, 12];
+
+  function getCfg() {
+    return window.__EO4_CFG__ || {};
+  }
+
+  function getMurState() {
+    const rel = getCfg().relative_permeability || {};
+    const cfgExp = Number(rel.saturation_exponent ?? 0) || 0;
+    const refMur = Number(rel.reference_mu_r ?? 1000) || 1000;
+    const clEl = document.getElementById(IDS.clMur);
+    const olEl = document.getElementById(IDS.olMur);
+    const defaultCl = Number(rel.cl_mu_r ?? refMur) || refMur;
+    const defaultOl = Number(rel.ol_mu_r ?? refMur) || refMur;
+    const clMur = Number(clEl?.value ?? defaultCl) || refMur;
+    const olMur = Number(olEl?.value ?? defaultOl) || refMur;
+    const dirty = (clEl && clEl.dataset.eo4Dirty === "1") || (olEl && olEl.dataset.eo4Dirty === "1");
+    const fallbackExp = Number(window.__EO4_INTERACTIVE_SAT_EXP__ ?? 0.15) || 0.15;
+    const satExp = window.__EO4_SAT_EXP_OVERRIDE__ ?? (cfgExp !== 0 ? cfgExp : (dirty ? fallbackExp : 0));
+    return { satExp, refMur, clMur, olMur };
+  }
+
+  function eo4ApplyMurToResult(res) {
+    if (!res || typeof res !== "object") return res;
+    const { satExp, refMur, clMur, olMur } = getMurState();
+    if (satExp === 0) return res;
+
+    const clScale = Math.pow(Math.max(clMur, 1) / refMur, -satExp);
+    const olScale = Math.pow(Math.max(olMur, 1) / refMur, -satExp);
+
+    for (const k of ["f_cl", "fCL", "cl_focal_mm"]) {
+      if (typeof res[k] === "number" && Number.isFinite(res[k])) res[k] *= clScale;
+    }
+    for (const k of ["f_ol", "fOL", "ol_focal_mm"]) {
+      if (typeof res[k] === "number" && Number.isFinite(res[k])) res[k] *= olScale;
+    }
+    return res;
+  }
+
+  function wrapCalculateOptics() {
+    const orig = window.calculateOptics;
+    if (typeof orig === "function" && !orig._eo4MurWrapped) {
+      const wrapped = function (...args) {
+        return eo4ApplyMurToResult(orig.apply(this, args));
+      };
+      wrapped._eo4MurWrapped = true;
+      wrapped._eo4Wrapped = true;
+      window.calculateOptics = wrapped;
+    }
+  }
+
+  function syncRayGeometry(vScale, coneScale, olSatScale, clSatScale) {
+    const rayScaleY = Math.min(2.8, Math.max(0.35, coneScale * (0.7 + 0.3 * vScale) * olSatScale * clSatScale));
+    const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().width >= 300);
+    if (!svg) return;
+    const shapes = [...svg.querySelectorAll("path,polygon,polyline,g")];
+
+    BEAM_INDICES.forEach((idx) => {
+      const el = shapes[idx];
+      if (!el) return;
+      if (!el.dataset.eo4BaseTransform) {
+        el.dataset.eo4BaseTransform = el.getAttribute("transform") || "";
+      }
+      const box = el.getBBox ? el.getBBox() : null;
+      if (!box || box.width < 20) return;
+      const cy = box.y + box.height / 2;
+      const base = el.dataset.eo4BaseTransform;
+      const extra = "translate(0, " + cy.toFixed(2) + ") scale(1, " + rayScaleY.toFixed(3) + ") translate(0, " + (-cy).toFixed(2) + ")";
+      el.setAttribute("transform", base ? (base + " " + extra) : extra);
+    });
+  }
+
+  function syncDomAfterUpdate() {
+    const cfg = getCfg();
+    const { satExp, refMur, clMur, olMur } = getMurState();
+    const vsourceNm = parseFloat(document.getElementById(IDS.vsource)?.value ?? cfg.virtual_source?.size_nm ?? 10) || 10;
+    const coneMrad = parseFloat(document.getElementById(IDS.cone)?.value ?? cfg.emission_cone?.half_angle_mrad ?? 280) || 280;
+    const applyCone = Boolean(cfg.emission_cone?.apply_to_beam_half_angle ?? true);
+    const scaleToWafer = Boolean(cfg.virtual_source?.scale_to_wafer ?? true);
+
+    const coneScale = applyCone ? Math.min(2, Math.max(0.05, coneMrad / 280)) : 1;
+    const vScale = Math.sqrt(1 + Math.pow(Math.max(0, vsourceNm - 10) / 50, 2));
+    const olSatScale = satExp !== 0 ? Math.pow(Math.max(olMur, 1) / refMur, -satExp * 0.25) : 1;
+    const clSatScale = satExp !== 0 ? Math.pow(Math.max(clMur, 1) / refMur, -satExp * 0.15) : 1;
+    const satScale = olSatScale * clSatScale;
+
+    document.querySelectorAll("table tbody tr").forEach((tr) => {
+      const cells = tr.querySelectorAll("td");
+      if (cells.length < 7) return;
+      [3, 4, 5].forEach((idx) => {
+        const cell = cells[idx];
+        if (!cell.dataset.baseText) cell.dataset.baseText = cell.textContent.trim();
+        const m = cell.dataset.baseText.match(/^([0-9.]+)\s*(.*)$/);
+        if (!m) return;
+        const baseVal = parseFloat(m[1]);
+        const unit = m[2];
+        if (!Number.isFinite(baseVal)) return;
+        let factor = 1;
+        if (idx === 3 || idx === 4) factor = scaleToWafer ? vScale * satScale : satScale;
+        else if (idx === 5) factor = coneScale;
+        const nextVal = (baseVal * factor).toFixed(idx === 5 ? 2 : 1);
+        cell.textContent = unit ? (nextVal + " " + unit) : nextVal;
+      });
+    });
+
+    try { syncRayGeometry(vScale, coneScale, olSatScale, clSatScale); installRayZoomControls(); } catch (_) {}
+  }
+
+
+  let eo4Zoom = 1;
+  let eo4PanX = 0;
+  let eo4PanY = 0;
+
+  function applySvgZoomTransform(svg) {
+    if (!svg) return;
+    let layer = svg.querySelector("g[data-eo4-zoom-layer='1']");
+    if (!layer) {
+      layer = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      layer.setAttribute("data-eo4-zoom-layer", "1");
+      const children = [...svg.childNodes];
+      children.forEach((n) => {
+        if (n.nodeType === 1 && n.tagName.toLowerCase() === "defs") return;
+        layer.appendChild(n);
+      });
+      svg.appendChild(layer);
+    }
+    const box = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width
+      ? svg.viewBox.baseVal
+      : { x: 0, y: 0, width: svg.clientWidth || 1000, height: svg.clientHeight || 400 };
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    layer.setAttribute(
+      "transform",
+      `translate(${eo4PanX.toFixed(1)}, ${eo4PanY.toFixed(1)}) translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${eo4Zoom.toFixed(3)}) translate(${(-cx).toFixed(1)}, ${(-cy).toFixed(1)})`
+    );
+    const badge = document.getElementById("eo4-zoom-label");
+    if (badge) badge.textContent = `${eo4Zoom.toFixed(1)}x`;
+  }
+
+  function installRayZoomControls() {
+    const svg = [...document.querySelectorAll("svg")].find((s) => s.getBoundingClientRect().width >= 300);
+    if (!svg) return;
+    const host = svg.parentElement;
+    if (!host) return;
+
+    if (!document.getElementById("eo4-zoom-toolbar")) {
+      const bar = document.createElement("div");
+      bar.id = "eo4-zoom-toolbar";
+      bar.style.cssText = "display:flex;gap:6px;align-items:center;margin:6px 0;font-size:12px;flex-wrap:wrap;";
+      const mkBtn = (label, fn) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.style.cssText = "padding:3px 8px;border:1px solid #3b4b6b;background:#162033;color:#e6edf7;border-radius:4px;cursor:pointer;";
+        b.addEventListener("click", fn);
+        return b;
+      };
+      const setZoom = (val, resetPan = false) => {
+        eo4Zoom = Math.min(8, Math.max(0.5, val));
+        if (resetPan) { eo4PanX = 0; eo4PanY = 0; }
+        applySvgZoomTransform(svg);
+      };
+      const lbl = document.createElement("span");
+      lbl.id = "eo4-zoom-label";
+      lbl.textContent = "1.0x";
+      lbl.style.cssText = "min-width:42px;color:#9fb3d1;";
+
+      bar.appendChild(mkBtn("-", () => setZoom(eo4Zoom / 1.35)));
+      bar.appendChild(mkBtn("1x", () => setZoom(1, true)));
+      bar.appendChild(mkBtn("2x", () => setZoom(2)));
+      bar.appendChild(mkBtn("4x", () => setZoom(4)));
+      bar.appendChild(mkBtn("+", () => setZoom(eo4Zoom * 1.35)));
+      bar.appendChild(lbl);
+      host.insertBefore(bar, svg);
+    }
+
+    if (!svg.dataset.eo4ZoomBound) {
+      svg.dataset.eo4ZoomBound = "1";
+      svg.style.cursor = "grab";
+      svg.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+        eo4Zoom = Math.min(8, Math.max(0.5, eo4Zoom * factor));
+        applySvgZoomTransform(svg);
+      }, { passive: false });
+
+      let dragging = false, lx = 0, ly = 0;
+      svg.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        dragging = true; lx = e.clientX; ly = e.clientY;
+        svg.setPointerCapture?.(e.pointerId);
+        svg.style.cursor = "grabbing";
+      });
+      svg.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        eo4PanX += e.clientX - lx;
+        eo4PanY += e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        applySvgZoomTransform(svg);
+      });
+      const stopDrag = () => { dragging = false; svg.style.cursor = "grab"; };
+      svg.addEventListener("pointerup", stopDrag);
+      svg.addEventListener("pointercancel", stopDrag);
+    }
+
+    applySvgZoomTransform(svg);
+  }
+
+  function wrapHooks() {
+    wrapCalculateOptics();
+    ["update", "renderPlot"].forEach((fnName) => {
+      const orig = window[fnName];
+      if (typeof orig === "function" && !orig.__eo4Wrapped) {
+        const wrapped = function (...args) {
+          wrapCalculateOptics();
+          const r = orig.apply(this, args);
+          try { syncDomAfterUpdate(); } catch (_) {}
+          return r;
+        };
+        wrapped.__eo4Wrapped = true;
+        window[fnName] = wrapped;
+      }
+    });
+  }
+
+  function bindInputs() {
+    Object.values(IDS).forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.eo4Bound) return;
+      el.dataset.eo4Bound = "1";
+      const handler = () => {
+        if (id === IDS.clMur || id === IDS.olMur) el.dataset.eo4Dirty = "1";
+        wrapHooks();
+        if (typeof window.update === "function") window.update();
+      };
+      el.addEventListener("input", handler);
+      el.addEventListener("change", handler);
+    });
+  }
+
+  async function syncConfigOnce() {
+    try {
+      const resp = await fetch("./optics_config.json", { cache: "no-store" });
+      if (!resp.ok) return;
+      const cfg = await resp.json();
+      window.__EO4_CFG__ = cfg;
+      const map = {
+        [IDS.vsource]: cfg.virtual_source?.size_nm,
+        [IDS.cone]: cfg.emission_cone?.half_angle_mrad,
+        [IDS.clMur]: cfg.relative_permeability?.cl_mu_r,
+        [IDS.olMur]: cfg.relative_permeability?.ol_mu_r,
+      };
+      for (const [id, val] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+      }
+      wrapHooks();
+      bindInputs();
+      if (typeof window.update === "function") window.update();
+    } catch (_) {}
+  }
+
+  wrapCalculateOptics();
+  window.addEventListener("DOMContentLoaded", () => {
+    wrapHooks();
+    bindInputs();
+    syncConfigOnce();
+    setTimeout(installRayZoomControls, 150);
+  });
+})();
 </script>
 </body>
 </html>
