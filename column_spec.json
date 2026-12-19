@@ -1,0 +1,38 @@
+{
+  "run_id": "eo4_v2_ga80_ca100",
+  "baseline_ref": "main@c198b97",
+  "confirmed_geometry": false,
+  "geometry_z_mm": {
+    "tip": 0.0,
+    "suppressor": -0.25,
+    "anode": 0.85,
+    "ga_aperture": 4.5,
+    "ca_aperture": 45.0,
+    "cl_center": 78.0,
+    "ol_center": 245.0,
+    "e_lens": 262.0,
+    "wafer": 280.0
+  },
+  "apertures_um": {
+    "ga_bore": 80.0,
+    "ca_bore": 100.0
+  },
+  "materials": {
+    "cl_mu_r": 1000.0,
+    "ol_mu_r": 1000.0
+  },
+  "source": {
+    "virtual_source_nm": 10.0,
+    "emission_half_angle_mrad": 280.0
+  },
+  "beam": {
+    "landing_keV": 1.0,
+    "elens_kV": 0.0,
+    "cl_at": 626.2,
+    "ol_at": 2252.1
+  },
+  "gates": {
+    "max_aborted_rays": 0,
+    "rebuild_portable_zip": true
+  }
+}
