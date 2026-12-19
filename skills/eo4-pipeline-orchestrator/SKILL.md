@@ -21,3 +21,7 @@ triggers:
 ```powershell
 pwsh -NoProfile -File "C:\Users\User\E04 spot check\docs\column_r30_refined\scripts\Invoke-EO4Pipeline.ps1" `
   -SpecPath "C:\Users\User\E04 spot check\docs\column_r30_refined\column_spec.json"
+## Release v2026.12.19-2337 (commit d447254)
+- Wired CL/OL relative permeability saturation fallback in scripts/inject_eo4_wiring.py (Scheme B) while keeping Tip emission angle (inp-cone-mrad) decoupled.
+- Added SVG ray zoom/pan controls (eo4-zoom-layer, wheel/drag, - / 1x / 2x / 4x / + toolbar) for inspecting narrow emission angles.
+- Updated optics_config.json and results/eo4_spot_check_dashboard_latest.html, synced dist/EO4_Dashboard_Portable, and published EO4_Dashboard_Portable.zip to GitHub Release v2026.12.19-2337.
