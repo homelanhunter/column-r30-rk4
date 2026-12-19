@@ -6,3 +6,9 @@ results/rk4_bz_baseline_repro.json
 _backups/
 
 *.bak
+*.pre_audit.bak
+*.pre_lbl_sync.bak
+*.pre_cfg.bak
+dist/
+*.pyc
+

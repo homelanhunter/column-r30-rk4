@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電子光學鏡筒光路與束斑即時模擬器 (EO4 Spot Check)</title>
+  <style>
+    :root {
+      --bg: #090d16; --card-bg: #131c2e; --card-border: #1e293b;
+      --primary: #38bdf8; --accent: #818cf8; --text: #f8fafc; --text-muted: #94a3b8;
+      --clip-color: #f87171; --clip-bg: rgba(239,68,68,.15); --clip-border: rgba(239,68,68,.4);
+      --pass-color: #4ade80; --pass-bg: rgba(74,222,128,.15); --pass-border: rgba(74,222,128,.4);
+      --lens-color: #60a5fa; --lens-bg: rgba(96,165,250,.15); --lens-border: rgba(96,165,250,.4);
+      --gold-color: #fbbf24; --gold-bg: rgba(251,191,36,.15); --gold-border: rgba(251,191,36,.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; line-height: 1.5; }
+    .container { max-width: 1320px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--card-border); gap: 12px; }
+    .header-title h1 { font-size: 21px; color: var(--primary); }
+    .header-title p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .badge-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: var(--text-muted); border: 1px solid #334155; }
+    .pill strong { color: var(--primary); }
+
+    /* 分頁切換 */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--card-border); padding-bottom: 10px; }
+    .tab-btn { background: #131c2e; color: var(--text-muted); border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s; }
+    .tab-btn:hover { color: #fff; border-color: var(--primary); }
+    .tab-btn.active { background: rgba(56,189,248,.18); color: var(--primary); border-color: var(--primary); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 350px 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.35); margin-bottom: 16px; }
+    .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 0; }
+    .btn-focus { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+    .ctrl-lbl { display: flex; justify-content: space-between; font-size: 13px; }
+    .ctrl-val { color: var(--primary); font-family: ui-monospace, monospace; font-weight: 700; }
+    input[type=range] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    select, input[type=number] { background: #090d16; border: 1px solid #334155; color: var(--text); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+    .preset-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; border-top: 1px dashed #334155; }
+    .btn-preset { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 6px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .btn-preset:hover { border-color: var(--primary); color: #fff; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .m-box { background: #090d16; border: 1px solid var(--card-border); border-radius: 8px; padding: 10px; text-align: center; }
+    .m-val { font-size: 16px; font-weight: 700; color: var(--primary); font-family: ui-monospace, monospace; }
+    .m-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .aberration-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; padding: 9px 12px; background: #090d16; border-radius: 8px; border: 1px solid var(--card-border); font-size: 12px; }
+    .chip { color: var(--text-muted); } .chip b { color: #f1f5f9; font-family: ui-monospace, monospace; }
+
+    .svg-container { position: relative; background: #090d16; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+    svg { width: 100%; height: 470px; display: block; cursor: crosshair; }
+    .svg-tooltip { position: absolute; display: none; pointer-events: none; background: rgba(15,23,42,.95); border: 1px solid var(--primary); border-radius: 6px; padding: 6px 10px; font-size: 12px; font-family: ui-monospace, monospace; z-index: 10; }
+
+    .table-card { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    th { color: var(--text-muted); background: #0e1626; }
+    tr:hover { background: rgba(56,189,248,.05); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; border: 1px solid; }
+    .badge-clipped { background: var(--clip-bg); color: var(--clip-color); border-color: var(--clip-border); }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-color); border-color: var(--pass-border); }
+    .badge-lens { background: var(--lens-bg); color: var(--lens-color); border-color: var(--lens-border); }
+    .badge-source { background: var(--gold-bg); color: var(--gold-color); border-color: var(--gold-border); }
+    .badge-query { background: rgba(129,140,248,.15); color: var(--accent); border-color: rgba(129,140,248,.4); }
+
+    /* 驗證面板樣式 */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .ai-note { background: rgba(56,189,248,.08); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; color: #e2e8f0; }
+    .bar-row { display: grid; grid-template-columns: 150px 1fr 90px; align-items: center; gap: 10px; margin: 8px 0; font-size: 12px; }
+    .bar-track { background: #090d16; border: 1px solid #1e293b; border-radius: 999px; height: 14px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8); border-radius: 999px; }
+    .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .footer-note { text-align: center; margin-top: 12px; font-size: 12px; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-title">
+        <h1>🔬 電子光學鏡筒光束包絡與驗證儀表板</h1>
+        <p>EO4 Spot Check · 電流直調即時模擬 · 內建專案 RK4 回歸與 Spot Focus 結果</p>
+      </div>
+      <div class="badge-bar">
+        <span class="pill">main: <strong>4c1b77d</strong></span>
+        <span class="pill">加速電壓: <strong>12.0 kV</strong></span>
+        <span class="pill">CL: <strong>534T + 105T</strong></span>
+        <span class="pill">OL: <strong>2140T + 101T</strong></span>
+        <span class="pill" style="border-color:var(--pass-border);color:var(--pass-color);"><strong>LOCAL_REGRESSION_OK</strong></span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('sim', this)">模式一：光路與束斑即時模擬</button>
+      <button class="tab-btn" onclick="switchTab('val', this)">模式二：Spot Focus 與本地 AI 判讀</button>
+    </div>
+
+    <!-- 模式一：光路與束斑即時模擬 -->
+    <div id="tab-sim" class="tab-panel active">
+      <div class="grid">
+        <div class="card controls">
+          <button class="btn-focus" onclick="autoFocus()">🎯 自動合焦 (Auto-Focus)</button>
+          <div class="coil-box" style="background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+  <div class="coil-title" style="font-size:12px;font-weight:700;color:#818cf8;display:flex;justify-content:space-between;"><span>CL 雙層線圈</span><span id="lbl-cl-total">626.2 A·t</span></div>
+  <div class="ctrl-group">
+    <div class="ctrl-lbl"><span>CL 主線圈 (534T)</span><span class="ctrl-val" id="lbl-cl1">0.976 A</span></div>
+    <input type="range" id="rng-cl1" min="0.000" max="2.000" step="0.001" value="0.976" oninput="update()">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-lbl"><span>CL 副線圈 (105T)</span><span class="ctrl-val" id="lbl-cl2">1.000 A</span></div>
+    <input type="range" id="rng-cl2" min="0.000" max="2.500" step="0.001" value="1.000" oninput="update()">
+  </div>
+</div>
+<div class="coil-box" style="background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+  <div class="coil-title" style="font-size:12px;font-weight:700;color:#818cf8;display:flex;justify-content:space-between;"><span>OL 雙層線圈</span><span id="lbl-ol-total">2251.9 A·t</span></div>
+  <div class="ctrl-group">
+    <div class="ctrl-lbl"><span>OL 主線圈 (2140T)</span><span class="ctrl-val" id="lbl-ol1">1.017 A</span></div>
+    <input type="range" id="rng-ol1" min="0.500" max="1.600" step="0.001" value="1.017" oninput="update()">
+  </div>
+  <div class="ctrl-group">
+    <div class="ctrl-lbl"><span>OL 副線圈 (101T)</span><span class="ctrl-val" id="lbl-ol2">0.750 A</span></div>
+    <input type="range" id="rng-ol2" min="0.000" max="2.000" step="0.001" value="0.750" oninput="update()">
+  </div>
+</div>
+<div class="ctrl-group">
+            <div class="ctrl-lbl"><span>槍光圈 GA 內孔直徑</span></div>
+            <select id="sel-ga" onchange="update()">
+              <option value="160">160 µm</option><option value="80">80 µm</option>
+              <option value="60" selected>60 µm (預設常用)</option>
+              <option value="40">40 µm</option><option value="30">30 µm</option><option value="15">15 µm (超高解析)</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-lbl"><span>束流光闌 CA 內孔直徑</span></div>
+            <select id="sel-ca" onchange="update()">
+              <option value="200">200 µm</option><option value="175">175 µm</option><option value="150">150 µm</option>
+              <option value="125">125 µm</option><option value="100" selected>100 µm (預設常用)</option>
+              <option value="85">85 µm</option><option value="70">70 µm</option><option value="60">60 µm</option>
+              <option value="50">50 µm</option><option value="35">35 µm</option><option value="25">25 µm</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-lbl"><span>晶圓著陸能量 Landing (keV)</span><span class="ctrl-val" id="lbl-land">1.0 keV</span></div>
+            <input type="range" id="rng-land" min="0.1" max="5.0" step="0.1" value="1.0" oninput="update()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-lbl"><span>E-Lens 偏壓 (kV)</span><span class="ctrl-val" id="lbl-elens">0.0 kV</span></div>
+            <input type="range" id="rng-elens" min="-3.0" max="3.0" step="0.1" value="0.0" oninput="update()">
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-lbl"><span>自訂查詢位置 z (mm)</span></div>
+            <input type="number" id="inp-qz" value="100.0" step="1" oninput="update()">
+          </div>
+          <div class="preset-bar">
+            <button class="btn-preset" onclick="setPreset(0.976,60,100,1.0,0.0)">預設 (CL 600A·t)</button>
+            <button class="btn-preset" onclick="setPreset(0.864,60,100,1.0,0.0)">CA全通過 (540A·t)</button>
+            <button class="btn-preset" onclick="setPreset(0.700,60,100,1.0,0.0)">低激磁弱CL</button>
+            <button class="btn-preset" onclick="setPreset(1.163,30,50,1.0,1.0)">高解析小孔+E鏡</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="metrics-grid">
+            <div class="m-box"><div class="m-val" id="m-spot">-- nm</div><div class="m-lbl">晶圓合成束斑</div></div>
+            <div class="m-box"><div class="m-val" id="m-curr">-- nA</div><div class="m-lbl">樣品探針束流</div></div>
+            <div class="m-box"><div class="m-val" id="m-castate">--</div><div class="m-lbl">CA 光闌狀態</div></div>
+            <div class="m-box"><div class="m-val" id="m-angle">-- mrad</div><div class="m-lbl">探針收斂半角 α</div></div>
+            <div class="m-box"><div class="m-val" id="m-fcl">-- mm</div><div class="m-lbl">CL 焦距</div></div>
+            <div class="m-box"><div class="m-val" id="m-fol">-- mm</div><div class="m-lbl">OL 焦距</div></div>
+          </div>
+          <div class="aberration-chips">
+            <div class="chip">幾何像斑: <b id="c-geom">--</b></div>
+            <div class="chip">色像差: <b id="c-chrom">--</b></div>
+            <div class="chip">球面像差: <b id="c-spher">--</b></div>
+            <div class="chip">繞射極限: <b id="c-diff">--</b></div>
+            <div class="chip">倍率 M: <b id="c-mag">--</b></div>
+          </div>
+          <div class="svg-container">
+            <div class="svg-tooltip" id="svg-tip"></div>
+            <svg id="svg-plot" viewBox="0 0 1020 540"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>元件名稱</th><th>z 位置 (mm)</th><th>孔徑限制</th>
+              <th>入射束斑直徑</th><th>通過束斑直徑</th><th>束流半角</th><th>狀態與截流率</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 模式二：Spot Focus 與本地 AI 判讀 -->
+    <div id="tab-val" class="tab-panel">
+      <div class="card">
+        <h2 style="font-size:16px;color:var(--primary);margin-bottom:8px;">🤖 本地 AI 工程判讀（qwen3-coder:30b-a3b）</h2>
+        <div class="ai-note" id="ai-note">尚未注入本地 AI 摘要。</div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2 style="font-size:15px;color:var(--pass-color);margin-bottom:8px;">5000V RK4 回歸基準</h2>
+          <p style="font-size:13px;color:var(--text-muted);"><code>5000V_ref_z_0p29m</code> · <span class="badge badge-pass">PASS</span></p>
+          <p style="font-size:13px;margin-top:6px;">rms_rho: <b>1.418719e-04</b> (ref: 1.418700e-04, rel_diff: 1.35e-05)</p>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">cross_z: <code>{'1.0': 0.2813, '3.0': 0.2894, '5.0': None}</code></p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:15px;color:var(--pass-color);margin-bottom:8px;">2500V RK4 回歸基準</h2>
+          <p style="font-size:13px;color:var(--text-muted);"><code>2500V_ref_z_0p199m</code> · <span class="badge badge-pass">PASS</span></p>
+          <p style="font-size:13px;margin-top:6px;">rms_rho: <b>4.021073e-05</b> (ref: 4.021100e-05, rel_diff: 6.83e-06)</p>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:4px;">cross_z: <code>{'1.0': 0.1908, '3.0': 0.1908, '5.0': 0.1908}</code></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="font-size:15px;color:var(--primary);">📊 Spot Focus 多射線系綜結果（來自 spot_focus_eval.json）</h2>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <button class="btn-preset" onclick="renderSpotVal('ALL')">全部</button>
+            <button class="btn-preset" onclick="renderSpotVal('5000')">5000 V</button>
+            <button class="btn-preset" onclick="renderSpotVal('2500')">2500 V</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr><th>能量</th><th>條件</th><th>中止射線</th><th>最佳焦平面 z* (m)</th><th>最小 RMS Spot (m)</th><th>分位數 d50* (m)</th><th>終平面 z_end (m)</th><th>終平面 RMS (m)</th></tr>
+            </thead>
+            <tbody id="val-tbody"></tbody>
+          </table>
+        </div>
+        <h3 style="font-size:13px;color:var(--text-muted);margin:16px 0 6px;">最小 RMS Spot (rms_rho*) 視覺化比較</h3>
+        <div id="val-bars"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">EO4 Spot Check · 離線互動儀表板 · 支援由 build_dashboard_html.py 自動注入最新專案 JSON</div>
+  </div>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // ---- 模式一：光學模擬引擎 ----
+    const V_ACC = 12.0, V_REL = 12000.0 * (1.0 + 0.97847e-6 * 12000.0);
+    const K_OL = (1.0 / 7.16) * V_REL / (2215.75 * 2215.75);
+    const K_CL = (1.0 / 12.0) * V_REL / (600.0 * 600.0);
+    const CS_MM = 20.0, CC_MM = 10.0, H = 6.626e-34, M = 9.109e-31, E = 1.602e-19;
+    const currentToNiCL = (i1, i2) => 534.0 * i1 + 105.0 * i2;
+    const currentToNiOL = (i1, i2) => 2140.0 * i1 + 101.0 * i2;
+
+    const BASE_COMPONENTS = [
+      { seq:1,  name:"Suppressor",            z:-0.254, limit:400.0,    type:"electrode" },
+      { seq:2,  name:"Tip (Virtual Source)",  z:0.000,  limit:2.4,      type:"source" },
+      { seq:3,  name:"Anode",                 z:0.850,  limit:400.0,    type:"aperture" },
+      { seq:4,  name:"Fix Aperture",          z:6.050,  limit:330.0,    type:"aperture" },
+      { seq:5,  name:"GA (Gun Aperture)",     z:8.550,  limit:60.0,     type:"aperture" },
+      { seq:6,  name:"Condenser lens上極板",   z:15.860, limit:16000.0,  type:"lens" },
+      { seq:7,  name:"Condenser lens下極板",   z:17.860, limit:10000.0,  type:"lens" },
+      { seq:8,  name:"CA (Current Aperture)", z:138.66, limit:100.0,    type:"aperture" },
+      { seq:9,  name:"Objective lens外極板",  z:277.16, limit:81000.0,  type:"lens" },
+      { seq:10, name:"Objective lens 內極板", z:278.66, limit:12000.0,  type:"lens" },
+      { seq:11, name:"E lens",                z:281.91, limit:8000.0,   type:"electrode" },
+      { seq:12, name:"Wafer",                 z:285.16, limit:300000.0, type:"wafer" }
+    ];
+
+    function calculateOptics(ol_ni, cl_ni, ga_um, ca_um, landing_kv, elens_kv, qz) {
+      const p_cl = K_CL * cl_ni * cl_ni / V_REL, f_cl = p_cl > 1e-9 ? 1/p_cl : 1e6;
+      const p_ol = K_OL * ol_ni * ol_ni / V_REL, f_ol = p_ol > 1e-9 ? 1/p_ol : 1e6;
+      const z_anode=0.85, z_fix=6.05, z_ga=8.55, z_cl=16.86, z_ca=138.66, z_ol=278.0, z_wafer=285.16;
+      const theta_emit=0.28, r_source=1e-5;
+      const r_anode_in=z_anode*theta_emit, anode_clipped=r_anode_in>0.2, r_anode_out=Math.min(r_anode_in,0.2), theta_anode=r_anode_out/z_anode;
+      const r_fix_in=r_anode_out+(z_fix-z_anode)*theta_anode, fix_clipped=r_fix_in>0.165, r_fix_out=Math.min(r_fix_in,0.165), theta_fix=r_fix_out/z_fix;
+      const r_ga_lim=ga_um*0.5e-3, r_ga_in=r_fix_out+(z_ga-z_fix)*theta_fix, ga_clipped=r_ga_in>r_ga_lim, r_ga_out=Math.min(r_ga_in,r_ga_lim), theta_ga=r_ga_out/z_ga;
+      const r_cl=z_cl*theta_ga, theta_after_cl=theta_ga-r_cl/f_cl;
+      const r_ca_lim=ca_um*0.5e-3, r_ca_in=r_cl+(z_ca-z_cl)*theta_after_cl, ca_in_dia=2*Math.abs(r_ca_in), ca_lim_dia=2*r_ca_lim;
+      const ca_clipped=ca_in_dia>ca_lim_dia;
+      let r_ca_out=r_ca_in, theta_after_ca=theta_after_cl, ca_trans_pct=100;
+      if (ca_clipped) { const s=r_ca_lim/Math.max(1e-9,Math.abs(r_ca_in)); r_ca_out=r_ca_in*s; theta_after_ca=theta_after_cl*s; ca_trans_pct=Math.pow(ca_lim_dia/ca_in_dia,2)*100; }
+      const r_ol=r_ca_out+(z_ol-z_ca)*theta_after_ca, theta_after_ol=theta_after_ca-r_ol/f_ol;
+
+      function getRayAt(z) {
+        let r_in, r_out, th, is_clip=false, lim=null, trans=100;
+        if (z<=0) { r_in=r_source; r_out=r_source; th=theta_emit; }
+        else if (z<z_anode) { r_in=z*theta_emit; r_out=r_in; th=theta_emit; }
+        else if (Math.abs(z-z_anode)<1e-4) { r_in=r_anode_in; r_out=r_anode_out; th=theta_anode; is_clip=anode_clipped; lim=400; trans=Math.pow(r_anode_out/r_anode_in,2)*100; }
+        else if (z<z_fix) { r_in=r_anode_out+(z-z_anode)*theta_anode; r_out=r_in; th=theta_anode; }
+        else if (Math.abs(z-z_fix)<1e-4) { r_in=r_fix_in; r_out=r_fix_out; th=theta_fix; is_clip=fix_clipped; lim=330; trans=Math.pow(r_fix_out/r_fix_in,2)*100; }
+        else if (z<z_ga) { r_in=r_fix_out+(z-z_fix)*theta_fix; r_out=r_in; th=theta_fix; }
+        else if (Math.abs(z-z_ga)<1e-4) { r_in=r_ga_in; r_out=r_ga_out; th=theta_ga; is_clip=ga_clipped; lim=ga_um; trans=Math.pow(r_ga_out/r_ga_in,2)*100; }
+        else if (z<=z_cl) { r_in=z*theta_ga; r_out=r_in; th=theta_ga; lim=10000; }
+        else if (z<z_ca) { r_in=r_cl+(z-z_cl)*theta_after_cl; r_out=r_in; th=Math.abs(theta_after_cl); }
+        else if (Math.abs(z-z_ca)<1e-4) { r_in=r_ca_in; r_out=r_ca_out; th=Math.abs(theta_after_ca); is_clip=ca_clipped; lim=ca_um; trans=ca_trans_pct; }
+        else if (z<=z_ol) { r_in=r_ca_out+(z-z_ca)*theta_after_ca; r_out=r_in; th=Math.abs(theta_after_ca); lim=12000; }
+        else { r_in=r_ol+(z-z_ol)*theta_after_ol; r_out=r_in; th=Math.abs(r_ol)/Math.max(6,z-z_ol); if(Math.abs(z-z_wafer)<1) lim=300000; }
+        return { rm:r_out, spot_in_um:Math.hypot(r_in,r_source)*2000, spot_out_um:Math.hypot(r_out,r_source)*2000, theta:th, is_clip, trans_pct:trans };
+      }
+
+      let pts = BASE_COMPONENTS.map(c => {
+        const ray = getRayAt(c.z);
+        return { ...c, limit: c.name.includes("GA")?ga_um:(c.name.includes("CA")?ca_um:c.limit), spot_in_um:ray.spot_in_um, spot_out_um:ray.spot_out_um, theta_mrad:ray.theta*1000, is_clipped:ray.is_clip, trans_pct:ray.trans_pct, is_key:true };
+      });
+      if (!isNaN(qz) && qz>=-5 && qz<=300) {
+        const rq = getRayAt(qz);
+        pts.push({ seq:"*", name:`Query (z=${qz.toFixed(1)}mm)`, z:qz, limit:null, spot_in_um:rq.spot_in_um, spot_out_um:rq.spot_out_um, theta_mrad:rq.theta*1000, is_clipped:false, trans_pct:100, is_key:false, type:"query" });
+      }
+      pts.sort((a,b)=>a.z-b.z);
+
+      const wafer = pts.find(p=>p.name==="Wafer") || pts[pts.length-1];
+      const alpha_p = Math.max(0.1e-3, wafer.theta_mrad*1e-3);
+      const v_land = landing_kv*1000, v_rel_land = v_land*(1+0.97847e-6*v_land);
+      const lambda = H / Math.sqrt(2*M*E*v_rel_land);
+      const d_diff_nm = (0.61*lambda/alpha_p)*1e9;
+      const retard = Math.min(1, Math.max(0.01, (landing_kv+0.05*elens_kv)/V_ACC));
+      const d_s_nm = (0.5*(CS_MM*1e-3*retard*Math.max(0.6,1-0.03*elens_kv))*Math.pow(alpha_p,3))*1e9;
+      const d_c_nm = ((CC_MM*1e-3*Math.sqrt(retard)*Math.max(0.6,1-0.04*elens_kv))*(0.7/v_land)*alpha_p)*1e9;
+      const mag = theta_ga/Math.max(1e-6,alpha_p), d_geom_nm = Math.max(1.5, mag*20);
+      const total_nm = Math.sqrt(d_geom_nm**2 + d_diff_nm**2 + d_s_nm**2 + d_c_nm**2);
+      const current_na = Math.max(0.001, Math.min(200, 1e6*Math.PI*theta_ga*theta_ga*(ca_trans_pct/100)));
+      return { f_cl, f_ol, pts, total_nm, current_na, alpha_p_mrad:alpha_p*1000, d_geom_nm, d_diff_nm, d_s_nm, d_c_nm, mag, ca_clipped, ca_trans_pct, getRayAt };
+    }
+
+    function renderPlot(res) {
+      const svg = document.getElementById("svg-plot");
+      const w=1020, pad_x=80, plot_w=w-2*pad_x, z_max=285.16, y_mid=270, plot_h=180;
+      let max_r=120;
+      for (let zi=0; zi<=286; zi+=2) max_r = Math.max(max_r, Math.abs(res.getRayAt(zi).rm)*1000);
+      const toX = z => pad_x + (Math.max(0,Math.min(z_max,z))/z_max)*plot_w;
+      const toY = r => y_mid - (r/max_r)*(plot_h/2);
+      let upper=[], lower=[];
+      for (let zi=0; zi<=286; zi+=2) {
+        const r = Math.abs(res.getRayAt(zi).rm)*1000, x=toX(zi);
+        upper.push(`${x.toFixed(1)},${toY(r).toFixed(1)}`); lower.push(`${x.toFixed(1)},${toY(-r).toFixed(1)}`);
+      }
+      const poly = "M " + upper.join(" L ") + " L " + lower.reverse().join(" L ") + " Z";
+      const LC = {
+        "Suppressor":{lx:75,ly:495,side:"bottom",col:"#94a3b8",text:"Suppressor"},
+        "Tip (Virtual Source)":{lx:75,ly:42,side:"top",col:"#fbbf24",text:"Tip (發射源)"},
+        "Anode":{lx:145,ly:82,side:"top",col:"#f87171",text:"Anode (陽極)"},
+        "Fix Aperture":{lx:165,ly:450,side:"bottom",col:"#f87171",text:"Fix Aperture"},
+        "GA (Gun Aperture)":{lx:235,ly:122,side:"top",col:"#f87171",text:"GA (槍光圈)"},
+        "Condenser lens上極板":{lx:320,ly:162,side:"top",col:"#38bdf8",text:"CL 上極板"},
+        "Condenser lens下極板":{lx:285,ly:405,side:"bottom",col:"#38bdf8",text:"CL 下極板"},
+        "CA (Current Aperture)":{lx:495,ly:45,side:"top",col:res.ca_clipped?"#f87171":"#4ade80",text:"CA 束流光闌"},
+        "Objective lens外極板":{lx:735,ly:88,side:"top",col:"#38bdf8",text:"OL 外極板"},
+        "Objective lens 內極板":{lx:745,ly:440,side:"bottom",col:"#38bdf8",text:"OL 內極板"},
+        "E lens":{lx:895,ly:45,side:"top",col:"#818cf8",text:"E-Lens"},
+        "Wafer":{lx:940,ly:495,side:"bottom",col:"#a78bfa",text:"Wafer (樣品)"}
+      };
+      let mSvg = "";
+      res.pts.filter(p=>p.is_key).forEach(p => {
+        const cfg=LC[p.name], mx=toX(p.z);
+        if (!cfg) return;
+        const ay = cfg.side==="top" ? y_mid-plot_h/2-12 : y_mid+plot_h/2+12;
+        const rw = cfg.text.length*14+18;
+        mSvg += `<line x1="${mx}" y1="${y_mid-plot_h/2-10}" x2="${mx}" y2="${y_mid+plot_h/2+10}" stroke="${cfg.col}" stroke-dasharray="3,3" opacity=".4"/>`;
+        mSvg += `<path d="M ${mx} ${ay} L ${cfg.lx} ${ay} L ${cfg.lx} ${cfg.side==='top'?cfg.ly+14:cfg.ly-14}" fill="none" stroke="${cfg.col}" opacity=".6"/>`;
+        mSvg += `<rect x="${cfg.lx-rw/2}" y="${cfg.ly-15}" width="${rw}" height="30" rx="7" fill="#131c2e" stroke="${cfg.col}" stroke-width="1.6"/>`;
+        mSvg += `<text x="${cfg.lx}" y="${cfg.ly+6}" font-size="16" fill="${cfg.col}" text-anchor="middle" font-weight="700">${cfg.text}</text>`;
+      });
+      svg.innerHTML = `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".5"/><stop offset="50%" stop-color="#0284c7" stop-opacity=".35"/><stop offset="100%" stop-color="#818cf8" stop-opacity=".6"/></linearGradient></defs><line x1="${pad_x}" y1="${y_mid}" x2="${w-pad_x}" y2="${y_mid}" stroke="#334155" stroke-dasharray="6,6" stroke-width="1.5"/>${mSvg}<path d="${poly}" fill="url(#bg)" stroke="#38bdf8" stroke-width="2.5"/>`;
+      svg.onmousemove = e => {
+        const rect=svg.getBoundingClientRect(), nx=((e.clientX-rect.left)/rect.width)*w;
+        if (nx>=pad_x && nx<=w-pad_x) {
+          const zh=((nx-pad_x)/plot_w)*z_max, ray=res.getRayAt(zh), tip=document.getElementById("svg-tip");
+          tip.style.display="block"; tip.style.left=(e.clientX-rect.left+14)+"px"; tip.style.top=(e.clientY-rect.top-28)+"px";
+          tip.innerHTML=`z = ${zh.toFixed(1)} mm<br>Spot: <b>${ray.spot_out_um<0.1?(ray.spot_out_um*1000).toFixed(1)+' nm':ray.spot_out_um.toFixed(2)+' µm'}</b>`;
+        }
+      };
+      svg.onmouseleave = () => document.getElementById("svg-tip").style.display="none";
+    }
+
+    
+function byId(id) { return document.getElementById(id); }
+function setTxt(id, v) { const e = byId(id); if (e) e.innerText = v; }
+function setHtml(id, v) { const e = byId(id); if (e) e.innerHTML = v; }
+
+function update() {
+      const i_cl1=+(document.getElementById("rng-cl1")?.value ?? 0.976), i_cl2=+(document.getElementById("rng-cl2")?.value ?? 1.0), i_ol1=+(document.getElementById("rng-ol1")?.value ?? 1.017), i_ol2=+(document.getElementById("rng-ol2")?.value ?? 0.75);
+      const ga=+document.getElementById("sel-ga").value, ca=+document.getElementById("sel-ca").value;
+      const land=+document.getElementById("rng-land").value, elens=+document.getElementById("rng-elens").value;
+      const qz=parseFloat(document.getElementById("inp-qz").value);
+      const cl_ni=currentToNiCL(i_cl1, i_cl2), ol_ni=currentToNiOL(i_ol1, i_ol2);
+      
+      
+      document.getElementById("lbl-land").innerText=`${land.toFixed(1)} keV`;
+      document.getElementById("lbl-elens").innerText=`${elens>=0?'+':''}${elens.toFixed(1)} kV`;
+      const res=calculateOptics(ol_ni,cl_ni,ga,ca,land,elens,qz);
+  const _syncLbl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  _syncLbl("lbl-cl1", `${i_cl1.toFixed(3)} A`);
+  _syncLbl("lbl-cl2", `${i_cl2.toFixed(3)} A`);
+  _syncLbl("lbl-cl-total", `${cl_ni.toFixed(1)} A·t`);
+  _syncLbl("lbl-ol1", `${i_ol1.toFixed(3)} A`);
+  _syncLbl("lbl-ol2", `${i_ol2.toFixed(3)} A`);
+  _syncLbl("lbl-ol-total", `${ol_ni.toFixed(1)} A·t`);
+
+      try { renderPlot(res); } catch (err) { console.error("renderPlot error:", err); }
+      document.getElementById("m-spot").innerText=res.total_nm.toFixed(2)+" nm";
+      document.getElementById("m-curr").innerText=res.current_na.toFixed(3)+" nA";
+      document.getElementById("m-angle").innerText=res.alpha_p_mrad.toFixed(2)+" mrad";
+      document.getElementById("m-fcl").innerText=res.f_cl.toFixed(1)+" mm";
+      document.getElementById("m-fol").innerText=res.f_ol.toFixed(1)+" mm";
+      const caEl=document.getElementById("m-castate");
+      caEl.innerText=res.ca_clipped?`部分遮蔽 (${res.ca_trans_pct.toFixed(1)}%)`:"全通過 (100%)";
+      caEl.style.color=res.ca_clipped?"#f87171":"#4ade80";
+      document.getElementById("c-geom").innerText=res.d_geom_nm.toFixed(2)+" nm";
+      document.getElementById("c-chrom").innerText=res.d_c_nm.toFixed(2)+" nm";
+      document.getElementById("c-spher").innerText=res.d_s_nm.toFixed(2)+" nm";
+      document.getElementById("c-diff").innerText=res.d_diff_nm.toFixed(2)+" nm";
+      document.getElementById("c-mag").innerText=res.mag.toFixed(3)+"x";
+      const fmt=v=>v<0.1?(v*1000).toFixed(1)+" nm":(v>=1000?(v/1000).toFixed(2)+" mm":v.toFixed(2)+" µm");
+      document.getElementById("tbl-body").innerHTML=res.pts.map(p=>{
+        let b='<span class="badge badge-pass">全通過</span>';
+        if(p.type==="lens") b='<span class="badge badge-lens">透鏡折射</span>';
+        else if(p.type==="source") b='<span class="badge badge-source">發射源</span>';
+        else if(p.type==="wafer") b='<span class="badge badge-pass">晶圓聚焦</span>';
+        else if(p.is_clipped) b=`<span class="badge badge-clipped">部分遮蔽 (${p.trans_pct.toFixed(1)}%)</span>`;
+        else if(!p.is_key) b='<span class="badge badge-query">查詢點</span>';
+        return `<tr><td>${p.seq}</td><td><b>${p.name}</b></td><td>${p.z.toFixed(2)}</td><td>${p.limit?(p.limit>=1000?(p.limit/1000).toFixed(1)+' mm':p.limit+' µm'):'--'}</td><td>${fmt(p.spot_in_um)}</td><td style="color:#38bdf8;font-weight:700">${fmt(p.spot_out_um)}</td><td>${p.theta_mrad.toFixed(2)}</td><td>${b}</td></tr>`;
+      }).join("");
+    }
+
+    function autoFocus() {
+      const cl_ni=currentToNiCL(+(document.getElementById("rng-cl1")?.value ?? 0.976), +(document.getElementById("rng-cl2")?.value ?? 1.0)); const i_ol2=+(document.getElementById("rng-ol2")?.value ?? 0.75);
+      const ga=+document.getElementById("sel-ga").value, ca=+document.getElementById("sel-ca").value;
+      const land=+document.getElementById("rng-land").value, elens=+document.getElementById("rng-elens").value;
+      const qz=parseFloat(document.getElementById("inp-qz").value);
+      let a=0.7, b=1.3;
+      for (let i=0; i<32; i++) {
+        const m1=a+(b-a)/3, m2=b-(b-a)/3;
+        if (calculateOptics(currentToNiOL(m1, i_ol2),cl_ni,ga,ca,land,elens,qz).getRayAt(285.16).spot_out_um <
+            calculateOptics(currentToNiOL(m2, i_ol2),cl_ni,ga,ca,land,elens,qz).getRayAt(285.16).spot_out_um) b=m2; else a=m1;
+      }
+      const olEl=document.getElementById("rng-ol1"); if(olEl) olEl.value=((a+b)/2).toFixed(3);
+      update();
+    }
+    function setPreset(cl,ga,ca,land,elens){
+      const elCl1 = document.getElementById("rng-cl1"); if (elCl1) elCl1.value = cl; document.getElementById("sel-ga").value=ga;
+      document.getElementById("sel-ca").value=ca; document.getElementById("rng-land").value=land;
+      document.getElementById("rng-elens").value=elens; update();
+    }
+
+    // ---- 模式二：自動讀取 build_dashboard_html.py 注入的專案 JSON ----
+    function renderSpotVal(filterEnergy) {
+      const spot = window.__PROJECT_SPOT_FOCUS__ || {};
+      const cases = spot.cases || {};
+      const rows = [];
+      Object.keys(cases).sort((a,b)=>+b-+a).forEach(ev => {
+        if (filterEnergy && filterEnergy!=='ALL' && ev!==filterEnergy) return;
+        const grp = cases[ev];
+        Object.keys(grp).forEach(label => {
+          const item = grp[label];
+          const bf = item.best_focus || {};
+          const ep = item.end_plane || {};
+          rows.push({ ev, label, aborted: `${item.aborted_rays}/${item.total_rays}`, z_star: bf.z_m, rms_star: bf.rms_rho_m, d50_star: bf.d50_rho_m, z_end: ep.z_m, rms_end: ep.rms_rho_m });
+        });
+      });
+      document.getElementById("val-tbody").innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td><b>${r.ev} V</b></td><td><code>${r.label}</code></td><td>${r.aborted}</td>
+          <td>${Number(r.z_star).toFixed(4)}</td>
+          <td style="color:var(--primary);font-weight:700">${Number(r.rms_star).toExponential(3)}</td>
+          <td>${Number(r.d50_star).toExponential(3)}</td>
+          <td>${Number(r.z_end).toFixed(3)}</td>
+          <td>${Number(r.rms_end).toExponential(3)}</td>
+        </tr>`).join("") : `<tr><td colspan="8" style="color:var(--text-muted)">尚未注入 spot_focus_eval.json</td></tr>`;
+
+      const maxRms = Math.max(...rows.map(r=>+r.rms_star||0), 1e-12);
+      document.getElementById("val-bars").innerHTML = rows.map(r => {
+        const pct = Math.max(5, Math.min(100, ((+r.rms_star)/maxRms)*100));
+        return `<div class="bar-row"><span>${r.ev}V · ${r.label}</span><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div><span style="font-family:ui-monospace,monospace;text-align:right">${Number(r.rms_star).toExponential(3)}</span></div>`;
+      }).join("");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      update();
+      document.getElementById("ai-note").textContent = window.__LOCAL_AI_NOTE__ || "（尚未執行 build_dashboard_html.py 注入本地 AI 摘要）";
+      renderSpotVal('ALL');
+    });
+  </script>
+
+<script id="optics-config-loader">
+window.__OPTICS_CONFIG__ = {"version": "1.0.0", "coil_turns": {"cl1_turns": 534.0, "cl2_turns": 105.0, "ol1_turns": 2140.0, "ol2_turns": 101.0}, "current_to_ni": {"cl_i1_scale": 534.0, "cl_i2_scale": 105.0, "cl_ni_offset": 0.0, "ol_i1_scale": 2140.0, "ol_i2_scale": 101.0, "ol_ni_offset": 0.0}, "sliders": {"rng-cl1": {"min": 0.0, "max": 2.0, "step": 0.001, "default": 0.976}, "rng-cl2": {"min": 0.0, "max": 2.5, "step": 0.001, "default": 1.0}, "rng-ol1": {"min": 0.5, "max": 1.6, "step": 0.001, "default": 1.017}, "rng-ol2": {"min": 0.0, "max": 2.0, "step": 0.001, "default": 0.75}}, "z_positions_mm": {"focus_plane_z": 285.16, "wafer_z": 285.16}, "calibration": {"cl_f_scale": 1.0, "ol_f_scale": 1.0, "elens_f_scale": 1.0, "cs_scale": 1.0, "cc_scale": 1.0, "geom_scale": 1.0, "diff_scale": 1.0, "probe_current_scale": 1.0, "beam_energy_kv": 12.0, "landing_energy_default_kv": 1.0}, "autofocus": {"search_min_a": 0.5, "search_max_a": 1.6, "iterations": 24, "update_secondary_coil": false}, "svg_view": {"radial_exaggeration": 1.0}, "local_ai": {"ollama_url": "http://localhost:11434/api/generate", "model": "qwen3-coder:30b-a3b", "timeout_sec": 180}, "virtual_source": {"size_nm": 10.0, "scale_to_wafer": true}, "relative_permeability": {"cl_mu_r": 1000.0, "ol_mu_r": 1000.0, "reference_mu_r": 1000.0, "saturation_exponent": 0.0}};
+fetch("./optics_config.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (data && typeof data === "object") {
+      window.__OPTICS_CONFIG__ = Object.assign({}, window.__OPTICS_CONFIG__, data);
+      if (typeof update === "function") update();
+    }
+  })
+  .catch(() => {});
+</script>
+
+
+<script id="optics-extra-inputs">
+(function(){
+  const ensureCfg = () => {
+    window.__OPTICS_CONFIG__ = window.__OPTICS_CONFIG__ || {};
+    const c = window.__OPTICS_CONFIG__;
+    c.virtual_source = Object.assign({ size_nm: 10.0, scale_to_wafer: true }, c.virtual_source || {});
+    c.relative_permeability = Object.assign(
+      { cl_mu_r: 1000.0, ol_mu_r: 1000.0, reference_mu_r: 1000.0, saturation_exponent: 0.0 },
+      c.relative_permeability || {}
+    );
+    c.emission_cone = Object.assign(
+      { half_angle_mrad: 280.0, apply_to_beam_half_angle: false },
+      c.emission_cone || {}
+    );
+    return c;
+  };
+
+  const exportCfg = () => {
+    const cfg = ensureCfg();
+    const blob = new Blob([JSON.stringify(cfg, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "optics_config.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  };
+
+  const mountPanel = () => {
+    if (document.getElementById("cfg-extra-panel")) return;
+    const cfg = ensureCfg();
+    const box = document.createElement("div");
+    box.id = "cfg-extra-panel";
+    box.style.cssText = [
+      "margin-top:12px",
+      "padding:12px",
+      "border:1px solid #334155",
+      "border-radius:10px",
+      "background:#0f172a",
+      "color:#e2e8f0",
+      "font-size:12px",
+      "width:100%",
+      "box-sizing:border-box"
+    ].join(";");
+
+    const fieldStyle = "display:flex;flex-direction:column;gap:4px;min-width:0;";
+    const inputStyle = "width:100%;min-width:0;box-sizing:border-box;padding:6px 8px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-size:12px;";
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">' +
+        '<span style="font-weight:700;color:#93c5fd;">\u6821\u6e96\u8207 Config \u53c3\u6578</span>' +
+        '<button id="btn-export-cfg" type="button" style="padding:4px 8px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:11px;cursor:pointer;">\u532f\u51fa JSON</button>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
+        `<label style="${fieldStyle}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">\u865b\u6e90\u5927\u5c0f (nm)</span><input id="inp-vsource-nm" type="number" step="0.1" min="0" value="${cfg.virtual_source.size_nm}" style="${inputStyle}"></label>` +
+        `<label style="${fieldStyle}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tip \u767c\u5c04\u5f35\u89d2 (mrad)</span><input id="inp-cone-mrad" type="number" step="1" min="0" value="${cfg.emission_cone.half_angle_mrad}" style="${inputStyle}"></label>` +
+        `<label style="${fieldStyle}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CL \u76f8\u5c0d\u5c0e\u78c1\u7387 \u03bcr</span><input id="inp-cl-mur" type="number" step="10" min="1" value="${cfg.relative_permeability.cl_mu_r}" style="${inputStyle}"></label>` +
+        `<label style="${fieldStyle}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">OL \u76f8\u5c0d\u5c0e\u78c1\u7387 \u03bcr</span><input id="inp-ol-mur" type="number" step="10" min="1" value="${cfg.relative_permeability.ol_mu_r}" style="${inputStyle}"></label>` +
+      '</div>';
+
+    const leftPanel =
+      document.getElementById("rng-cl1")?.closest(".panel, .card, .controls, aside, section, div[class*='left'], div[class*='side']") ||
+      document.querySelector(".sidebar, .controls, aside");
+    if (leftPanel) leftPanel.appendChild(box);
+    else document.body.appendChild(box);
+
+    const sync = () => {
+      const c = ensureCfg();
+      const vs = parseFloat(document.getElementById("inp-vsource-nm")?.value);
+      const cone = parseFloat(document.getElementById("inp-cone-mrad")?.value);
+      const clm = parseFloat(document.getElementById("inp-cl-mur")?.value);
+      const olm = parseFloat(document.getElementById("inp-ol-mur")?.value);
+      if (!Number.isNaN(vs) && vs >= 0) c.virtual_source.size_nm = vs;
+      if (!Number.isNaN(cone) && cone >= 0) c.emission_cone.half_angle_mrad = cone;
+      if (!Number.isNaN(clm) && clm > 0) c.relative_permeability.cl_mu_r = clm;
+      if (!Number.isNaN(olm) && olm > 0) c.relative_permeability.ol_mu_r = olm;
+      if (typeof update === "function") update();
+    };
+
+    ["inp-vsource-nm", "inp-cone-mrad", "inp-cl-mur", "inp-ol-mur"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.addEventListener("input", sync); el.addEventListener("change", sync); }
+    });
+    document.getElementById("btn-export-cfg")?.addEventListener("click", exportCfg);
+  };
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", mountPanel);
+  } else {
+    mountPanel();
+  }
+})();
+</script>
+<script>
+window.__PROJECT_SPOT_FOCUS__ = {"audit": {"rows": 296, "max_abs_Bz_diff_T": 0.0, "max_abs_V_diff_V": 0.0, "ez_changed_rows": 3, "ez_changes_summary": [{"z_mm": -1.0, "base_Ez": 210642.93548445223, "cand_Ez": 183081.002272, "delta": -27561.93321245222}, {"z_mm": 0.0, "base_Ez": 16902.036433737976, "cand_Ez": 77010.1580205, "delta": 60108.121586762034}, {"z_mm": 1.0, "base_Ez": -21755.28941369459, "cand_Ez": -16537.6419177, "delta": 5217.647495994592}]}, "ez_sign": -1.0, "dt_s": 5e-13, "cases": {"5000": {"base_ez_false": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.660946013654029e-05, "d50_rho_m": 5.999533314665654e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.000870233691364423, "d50_rho_m": 0.0006678256327307165, "n_rays": 36}}, "base_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.661028190223976e-05, "d50_rho_m": 6.0618507530108484e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.0008736176519753853, "d50_rho_m": 0.0006699216333059169, "n_rays": 36}}, "cand_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.29], "best_focus": {"z_m": 0.064, "rms_rho_m": 9.661028190223975e-05, "d50_rho_m": 6.0618507530108484e-05, "n_rays": 36}, "end_plane": {"z_m": 0.29, "rms_rho_m": 0.0008736176519753846, "d50_rho_m": 0.0006699216333059177, "n_rays": 36}}}, "2500": {"base_ez_false": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.663456651013355e-05, "d50_rho_m": 6.341211370678449e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006784925510075941, "d50_rho_m": 0.0005014959693638829, "n_rays": 36}}, "base_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.665499831242361e-05, "d50_rho_m": 6.459605207384032e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006707657621519548, "d50_rho_m": 0.0004949634512149383, "n_rays": 36}}, "cand_ez_true": {"total_rays": 36, "aborted_rays": 0, "z_window_m": [0.05, 0.199], "best_focus": {"z_m": 0.06365833333333334, "rms_rho_m": 9.665499831242363e-05, "d50_rho_m": 6.459605207383978e-05, "n_rays": 36}, "end_plane": {"z_m": 0.199, "rms_rho_m": 0.0006707657621519552, "d50_rho_m": 0.0004949634512149395, "n_rays": 36}}}}};
+window.__PROJECT_EZ_EVAL__ = {"base_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv", "cand_csv": "results/v3_ibsimu_axis_grid_mag_cal_ez_cand.csv", "ez_sign": -1.0, "dt_s": 5e-13, "audit": {"rows": 296, "max_abs_Bz_diff_T": 0.0, "max_abs_V_diff_V": 0.0, "ez_changed_rows": 3, "ez_changes_summary": [{"z_mm": -1.0, "base_Ez": 210642.93548445223, "cand_Ez": 183081.002272, "delta": -27561.93321245222}, {"z_mm": 0.0, "base_Ez": 16902.036433737976, "cand_Ez": 77010.1580205, "delta": 60108.121586762034}, {"z_mm": 1.0, "base_Ez": -21755.28941369459, "cand_Ez": -16537.6419177, "delta": 5217.647495994592}]}, "cases": {"5000": {"z_end_m": 0.29, "base_use_ez_false": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14070, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29001333348879743, "final_rho_m": 0.0014886175684345675, "rms_rho_m": 0.0013322204442205916, "final_vz_over_v0": 0.9999933615437249, "max_vz_over_v0": 0.9999933615437249, "min_vz_over_v0": 0.9996525756171468}, "base_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14168, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29000687963761457, "final_rho_m": 0.001500350284713026, "rms_rho_m": 0.001344729643578746, "final_vz_over_v0": 1.0051189416699977, "max_vz_over_v0": 1.0051189416699977, "min_vz_over_v0": 0.8988096680355171}, "cand_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14222, "aborted_early": false, "v0_mps": 41938288.12386123, "final_z_m": 0.29001976378376176, "final_rho_m": 0.0014953940410978679, "rms_rho_m": 0.001347286535509779, "final_vz_over_v0": 1.0013639226781514, "max_vz_over_v0": 1.0013639226781514, "min_vz_over_v0": 0.8954103175895558}}, "2500": {"z_end_m": 0.199, "base_use_ez_false": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 13761, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.1990104099135986, "final_rho_m": 0.0015432277955138164, "rms_rho_m": 0.001138700733491761, "final_vz_over_v0": 0.9996677729814836, "max_vz_over_v0": 0.9999500004166652, "min_vz_over_v0": 0.9993823768368412}, "base_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14093, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.1990042068822874, "final_rho_m": 0.001587280050408504, "rms_rho_m": 0.0011678942390161416, "final_vz_over_v0": 1.0096491997785217, "max_vz_over_v0": 1.0101364152207453, "min_vz_over_v0": 0.784740347883948}, "cand_use_ez_true": {"integrator": "rk4_dt", "dt_s": 5e-13, "steps": 14203, "aborted_early": false, "v0_mps": 29654847.92373753, "final_z_m": 0.19900759981396768, "final_rho_m": 0.0015921271732161075, "rms_rho_m": 0.0011759971870262866, "final_vz_over_v0": 1.0021351269593797, "max_vz_over_v0": 1.0026314452502323, "min_vz_over_v0": 0.7769296198835653}}}};
+window.__PROJECT_RK4_REPRO__ = {"solver": "3d_cartesian_lorentz_rk4", "source_csv": "results/v3_ibsimu_axis_grid_mag_cal.csv", "use_ez": false, "5000V_ref_z_0p29m": {"b_scale": 1.2111, "z_target_m": 0.29, "rms_rho_m": 0.00014187191333457416, "cross_z_m": {"1.0": 0.2813, "3.0": 0.2894, "5.0": null}, "rows": [{"alpha_mrad": 1.0, "rho_end_m": 0.00018513839442487403, "min_z_m": 0.2813, "cross_z_m": 0.2813, "vz_over_v0": 0.9998}, {"alpha_mrad": 3.0, "rho_end_m": 1.1921491213186051e-05, "min_z_m": 0.2894, "cross_z_m": 0.2894, "vz_over_v0": 0.9997}, {"alpha_mrad": 5.0, "rho_end_m": 0.00016113526099731387, "min_z_m": 0.2899, "cross_z_m": null, "vz_over_v0": 0.9997}]}, "2500V_ref_z_0p199m": {"b_scale": 2.08, "z_target_m": 0.199, "rms_rho_m": 4.021072553764025e-05, "cross_z_m": {"1.0": 0.1908, "3.0": 0.1908, "5.0": 0.1908}, "rows": [{"alpha_mrad": 1.0, "rho_end_m": 3.172997247654846e-05, "min_z_m": 0.1985, "cross_z_m": 0.1908, "vz_over_v0": 0.9968}, {"alpha_mrad": 3.0, "rho_end_m": 1.4258051160975307e-05, "min_z_m": 0.1988, "cross_z_m": 0.1908, "vz_over_v0": 0.9958}, {"alpha_mrad": 5.0, "rho_end_m": 6.033758504049354e-05, "min_z_m": 0.1988, "cross_z_m": 0.1908, "vz_over_v0": 0.9947}]}};
+window.__LOCAL_AI_NOTE__ = "根據 5000V 與 2500V 的 aborted_rays 資料，發現其 z_m、rms_rho_m 及 d50_rho_m 等參數皆已收敛，且与 base_ez_true 及 cand_ez_true 之间的差异极小，显示系统稳定。  \n由于 z_window_m、rms_rho_m 及 d50_rho_m 等参数均已收敛至稳定值，且与 2500V 的结果差异微小，因此可确认 5000V 与 2500V 的系统状态一致，无显著异常。  \n综合判断 5000V 與 2500V 的系統狀態，发现其 z_m、rms_rho_m 及 d50_rho_m 等參數皆已收敛，且与 2500V 的結果差異極小，表示系统穩定無異常。";
+</script>
+</body>
+</html>
+
+
+
+
