@@ -623,6 +623,76 @@ window.__LOCAL_AI_NOTE__ = "";
 
 
 
+
+<script id="eo4-coil-ratios-wiring">
+(() => {
+  if (window.__EO4_COIL_RATIOS_WIRED__) return;
+  window.__EO4_COIL_RATIOS_WIRED__ = true;
+
+  function ensureK() {
+    window.__EO4_CFG__ = window.__EO4_CFG__ || {};
+    const cr = window.__EO4_CFG__.coil_ratios = window.__EO4_CFG__.coil_ratios || {};
+    cr.cl = { formula: "primary_eq_k_secondary", k: Number(cr.cl?.k) > 0 ? Number(cr.cl.k) : 1 };
+    cr.ol = { formula: "primary_eq_k_secondary", k: Number(cr.ol?.k) > 0 ? Number(cr.ol.k) : 1 };
+    return cr;
+  }
+
+  function mountPanel() {
+    if (document.getElementById("eo4-coil-ratio-panel")) return;
+    const cr = ensureK();
+    const anchor = document.getElementById("cfg-extra-panel") ||
+      document.getElementById("rng-cl1")?.closest(".panel,.card,.controls,aside,section") ||
+      document.body;
+
+    const panel = document.createElement("div");
+    panel.id = "eo4-coil-ratio-panel";
+    panel.style.cssText = "margin-top:10px;padding:10px 12px;border:1px solid #334155;border-radius:8px;background:#0f172a;color:#e2e8f0;font-size:12px;box-sizing:border-box;width:100%;";
+    panel.innerHTML =
+      '<div style="font-weight:700;color:#93c5fd;margin-bottom:6px;">CL / OL 倍率 k（主 = k × 副）</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">' +
+        '<label style="display:flex;flex-direction:column;gap:3px;"><span>CL 倍率 k</span><input id="inp-cl-ratio-k" type="number" step="any" min="0.0001" value="' + cr.cl.k + '" style="padding:4px;border-radius:6px;background:#1e293b;color:#f8fafc;border:1px solid #475569;"></label>' +
+        '<label style="display:flex;flex-direction:column;gap:3px;"><span>OL 倍率 k</span><input id="inp-ol-ratio-k" type="number" step="any" min="0.0001" value="' + cr.ol.k + '" style="padding:4px;border-radius:6px;background:#1e293b;color:#f8fafc;border:1px solid #475569;"></label>' +
+      '</div>';
+
+    anchor.insertAdjacentElement("afterend", panel);
+
+    const clKInput = document.getElementById("inp-cl-ratio-k");
+    const olKInput = document.getElementById("inp-ol-ratio-k");
+
+    const syncK = () => {
+      const r = ensureK();
+      const vCl = parseFloat(clKInput?.value);
+      const vOl = parseFloat(olKInput?.value);
+      if (Number.isFinite(vCl) && vCl > 0) r.cl.k = vCl;
+      if (Number.isFinite(vOl) && vOl > 0) r.ol.k = vOl;
+      if (typeof window.update === "function") window.update();
+    };
+
+    [clKInput, olKInput].forEach((el) => {
+      el?.addEventListener("input", syncK);
+      el?.addEventListener("change", syncK);
+    });
+  }
+
+  async function init() {
+    try {
+      const resp = await fetch("./optics_config.json", { cache: "no-store" });
+      if (resp.ok) {
+        const loaded = await resp.json();
+        window.__EO4_CFG__ = Object.assign({}, window.__EO4_CFG__ || {}, loaded);
+      }
+    } catch (_) {}
+    mountPanel();
+    if (typeof window.update === "function") window.update();
+  }
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
 <script id="eo4-extra-inputs-wiring">
 (() => {
   if (window.__EO4_EXTRA_WIRED__) return;
@@ -903,6 +973,61 @@ window.__LOCAL_AI_NOTE__ = "";
     syncConfigOnce();
     setTimeout(installRayZoomControls, 150);
   });
+})();
+</script>
+<script id="eo4-zoom-stroke-observer">
+(() => {
+  if (window.__EO4_ZOOM_STROKE_OBS__) return;
+  window.__EO4_ZOOM_STROKE_OBS__ = true;
+
+  function findOpticsSvg() {
+    return [...document.querySelectorAll("svg")].find((s) => {
+      const r = s.getBoundingClientRect();
+      return r.width >= 300 && r.height >= 120;
+    });
+  }
+
+  function parseZoomFromText() {
+    const m = (document.body.innerText || "").match(/(d+(?:.d+)?)x/i);
+    const z = m ? parseFloat(m[1]) : 1;
+    return Number.isFinite(z) && z > 0 ? z : 1;
+  }
+
+  function applyStrokeTune() {
+    const svg = findOpticsSvg();
+    if (!svg) return;
+    const zoom = parseZoomFromText();
+    const inv = 1 / Math.pow(Math.max(0.5, zoom), 0.65);
+    const shapes = svg.querySelectorAll("path, polygon, polyline");
+
+    shapes.forEach((el) => {
+      if (el.closest("text")) return;
+      if (!el.dataset.eo4BaseStrokeWidth) {
+        const attrW = parseFloat(el.getAttribute("stroke-width") || "");
+        const cssW = parseFloat(getComputedStyle(el).strokeWidth || "");
+        const base = Number.isFinite(attrW) && attrW > 0 ? attrW : (Number.isFinite(cssW) && cssW > 0 ? cssW : 1.5);
+        el.dataset.eo4BaseStrokeWidth = String(base);
+      }
+      const baseW = parseFloat(el.dataset.eo4BaseStrokeWidth) || 1.5;
+      const nextW = Math.min(4.0, Math.max(0.45, baseW * inv));
+      el.style.vectorEffect = "non-scaling-stroke";
+      el.style.strokeWidth = nextW.toFixed(2) + "px";
+    });
+  }
+
+  const obs = new MutationObserver(() => applyStrokeTune());
+  const start = () => {
+    applyStrokeTune();
+    obs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["transform", "style"] });
+    document.addEventListener("click", () => setTimeout(applyStrokeTune, 30), true);
+    document.addEventListener("wheel", () => setTimeout(applyStrokeTune, 30), { passive: true, capture: true });
+  };
+
+  if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
 })();
 </script>
 </body>

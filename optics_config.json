@@ -1,87 +1,97 @@
 {
-    "version":  "1.0.0",
-    "coil_turns":  {
-                       "cl1_turns":  534.0,
-                       "cl2_turns":  105.0,
-                       "ol1_turns":  2140.0,
-                       "ol2_turns":  101.0
-                   },
-    "current_to_ni":  {
-                          "cl_i1_scale":  534.0,
-                          "cl_i2_scale":  105.0,
-                          "cl_ni_offset":  0.0,
-                          "ol_i1_scale":  2140.0,
-                          "ol_i2_scale":  101.0,
-                          "ol_ni_offset":  0.0
-                      },
-    "sliders":  {
-                    "rng-cl1":  {
-                                    "min":  0.0,
-                                    "max":  2.0,
-                                    "step":  0.001,
-                                    "default":  0.976
-                                },
-                    "rng-cl2":  {
-                                    "min":  0.0,
-                                    "max":  2.5,
-                                    "step":  0.001,
-                                    "default":  1.0
-                                },
-                    "rng-ol1":  {
-                                    "min":  0.5,
-                                    "max":  1.6,
-                                    "step":  0.001,
-                                    "default":  1.017
-                                },
-                    "rng-ol2":  {
-                                    "min":  0.0,
-                                    "max":  2.0,
-                                    "step":  0.001,
-                                    "default":  0.75
-                                }
-                },
-    "z_positions_mm":  {
-                           "focus_plane_z":  285.16,
-                           "wafer_z":  285.16
-                       },
-    "calibration":  {
-                        "cl_f_scale":  1.0,
-                        "ol_f_scale":  1.0,
-                        "elens_f_scale":  1.0,
-                        "cs_scale":  1.0,
-                        "cc_scale":  1.0,
-                        "geom_scale":  1.0,
-                        "diff_scale":  1.0,
-                        "probe_current_scale":  1.0,
-                        "beam_energy_kv":  12.0,
-                        "landing_energy_default_kv":  1.0
-                    },
-    "autofocus":  {
-                      "search_min_a":  0.5,
-                      "search_max_a":  1.6,
-                      "iterations":  24,
-                      "update_secondary_coil":  false
-                  },
-    "svg_view":  {
-                     "radial_exaggeration":  1.0
-                 },
-    "local_ai":  {
-                     "ollama_url":  "http://localhost:11434/api/generate",
-                     "model":  "qwen3-coder:30b-a3b",
-                     "timeout_sec":  180
-                 },
-    "virtual_source":  {
-                           "size_nm":  10.0,
-                           "scale_to_wafer":  true
-                       },
-    "relative_permeability":  {
-                                  "cl_mu_r":  1000.0,
-                                  "ol_mu_r":  1000.0,
-                                  "reference_mu_r":  1000.0,
-                                  "saturation_exponent":  0.0
-                              },
-    "emission_cone":  {
-                          "half_angle_mrad":  280.0,
-                          "apply_to_beam_half_angle":  true
-                      }
+  "version": "1.2.0",
+  "coil_turns": {
+    "cl1_turns": 534,
+    "cl2_turns": 105,
+    "ol1_turns": 2140,
+    "ol2_turns": 101
+  },
+  "current_to_ni": {
+    "cl_i1_scale": 534,
+    "cl_i2_scale": 105,
+    "cl_ni_offset": 0,
+    "ol_i1_scale": 2140,
+    "ol_i2_scale": 101,
+    "ol_ni_offset": 0
+  },
+  "sliders": {
+    "rng-cl1": {
+      "min": 0,
+      "max": 50,
+      "step": 0.001,
+      "default": 0.976
+    },
+    "rng-cl2": {
+      "min": 0,
+      "max": 50,
+      "step": 0.001,
+      "default": 1
+    },
+    "rng-ol1": {
+      "min": 0.5,
+      "max": 50,
+      "step": 0.001,
+      "default": 1.017
+    },
+    "rng-ol2": {
+      "min": 0,
+      "max": 50,
+      "step": 0.001,
+      "default": 0.75
+    }
+  },
+  "z_positions_mm": {
+    "focus_plane_z": 285.16,
+    "wafer_z": 285.16
+  },
+  "calibration": {
+    "cl_f_scale": 1,
+    "ol_f_scale": 1,
+    "elens_f_scale": 1,
+    "cs_scale": 1,
+    "cc_scale": 1,
+    "geom_scale": 1,
+    "diff_scale": 1,
+    "probe_current_scale": 1,
+    "beam_energy_kv": 12,
+    "landing_energy_default_kv": 1
+  },
+  "autofocus": {
+    "search_min_a": 0.5,
+    "search_max_a": 1.6,
+    "iterations": 24,
+    "update_secondary_coil": false
+  },
+  "svg_view": {
+    "radial_exaggeration": 1
+  },
+  "local_ai": {
+    "ollama_url": "http://localhost:11434/api/generate",
+    "model": "qwen3-coder:30b-a3b",
+    "timeout_sec": 180
+  },
+  "virtual_source": {
+    "size_nm": 10,
+    "scale_to_wafer": true
+  },
+  "relative_permeability": {
+    "cl_mu_r": 1000,
+    "ol_mu_r": 1000,
+    "reference_mu_r": 1000,
+    "saturation_exponent": 0
+  },
+  "emission_cone": {
+    "half_angle_mrad": 280,
+    "apply_to_beam_half_angle": true
+  },
+  "coil_ratios": {
+    "cl": {
+      "formula": "primary_eq_k_secondary",
+      "k": 1
+    },
+    "ol": {
+      "formula": "primary_eq_k_secondary",
+      "k": 1
+    }
+  }
 }
